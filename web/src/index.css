@@ -1,0 +1,96 @@
+@import "tailwindcss";
+
+/*
+ * Design tokens. These mirror the "MI Tokens" variables in the Figma file (docs/design.md),
+ * so a colour is changed in one place and has the same name in design and code.
+ */
+@theme {
+  --font-sans: "Inter Variable", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --color-app: #f5f6f8;
+  --color-surface: #ffffff;
+  --color-subtle: #f0f2f5;
+  --color-sidebar: #101828;
+  --color-sidebar-active: #1d2939;
+
+  --color-ink: #101828;
+  --color-ink-2: #475467;
+  --color-ink-3: #667085;
+  --color-on-dark: #ffffff;
+  --color-on-dark-muted: #98a2b3;
+
+  --color-line: #e4e7ec;
+  --color-line-strong: #d0d5dd;
+
+  --color-accent: #4338ca;
+  --color-accent-subtle: #eef2ff;
+  --color-up: #067647;
+  --color-up-subtle: #ecfdf3;
+  --color-down: #b42318;
+  --color-down-subtle: #fef3f2;
+  --color-warn: #b54708;
+  --color-warn-subtle: #fffaeb;
+
+  /* Evidence levels: how firm a statement is. The same four colours everywhere. */
+  --color-ev-observed: #175cd3;
+  --color-ev-observed-subtle: #eff8ff;
+  --color-ev-derived: #0e7090;
+  --color-ev-derived-subtle: #ecfdff;
+  --color-ev-inferred: #b54708;
+  --color-ev-inferred-subtle: #fffaeb;
+  --color-ev-hypothesis: #6941c6;
+  --color-ev-hypothesis-subtle: #f4f3ff;
+}
+
+/* Text styles, named like the Figma text styles. */
+@utility t-display {
+  font-size: 28px;
+  line-height: 36px;
+  font-weight: 600;
+}
+@utility t-h2 {
+  font-size: 18px;
+  line-height: 26px;
+  font-weight: 600;
+}
+@utility t-h3 {
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 600;
+}
+@utility t-body {
+  font-size: 14px;
+  line-height: 20px;
+}
+@utility t-small {
+  font-size: 12px;
+  line-height: 18px;
+}
+@utility t-label {
+  font-size: 11px;
+  line-height: 16px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+@utility t-metric {
+  font-size: 24px;
+  line-height: 32px;
+  font-weight: 600;
+}
+
+body {
+  margin: 0;
+  background: var(--color-app);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 20px;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* A visible focus ring for keyboard users, on every interactive element. */
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}

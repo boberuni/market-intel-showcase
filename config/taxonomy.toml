@@ -1,0 +1,491 @@
+# The mechanic taxonomy: the words this tool uses to describe what a game IS, so that games
+# can be grouped by gameplay loop instead of by name.
+#
+# * Every term belongs to one facet (a kind of question: what is the core loop? what do you
+#   collect? what is the theme?).
+# * `keywords` are whole words looked for in a game's NAME. A match only SUGGESTS the term:
+#   it is stored as a low-confidence hypothesis, because a name is weak evidence
+#   ("Pet Simulator" tells you something; "Blade Ball" tells you nothing).
+# * `vendor_categories` are the provider's own genre labels that map onto the term. Those are
+#   stored as observed (the provider said so), though the mapping to our term is ours.
+# * A term with neither can only be added by hand, from a play note, or from an AI suggestion
+#   that the owner accepts.
+#
+# This list is a starting vocabulary, not a finding. Change it freely, and change `version`
+# when you do: every stored tag records the version it was made with.
+
+# Review log
+# ----------
+# 2026.12-2: sub-genres are stored ("Simulation > Tycoon") and mapped onto terms; keywords that
+#   matched mostly the wrong kind of game were removed; bracketed news in a name ("[UPD]",
+#   "[2x WEEKEND]") is ignored when matching. `mi tag audit` shows how each keyword behaves.
+
+version = "2026.12-2"
+
+[facets]
+core_loop = "Core loop"
+action = "Main actions"
+progression = "Progression"
+collection = "Collection"
+building = "Building"
+exploration = "Exploration"
+social = "Social"
+onboarding = "Onboarding"
+replayability = "Replayability"
+theme = "Theme"
+audience = "Audience"
+
+# ----------------------------------------------------------------------------- core loop
+[terms.loop_tycoon]
+facet = "core_loop"
+label = "Tycoon"
+description = "Earn money, buy things that earn more, grow a base."
+keywords = ["tycoon"]
+vendor_categories = ["Tycoon"]
+
+[terms.loop_simulator]
+facet = "core_loop"
+label = "Simulator"
+description = "Repeat one action to gain a currency, upgrade, unlock the next area."
+keywords = ["simulator", "sim"]
+vendor_categories = ["Incremental Simulator"]
+
+[terms.loop_obby]
+facet = "core_loop"
+label = "Obby"
+description = "Obstacle course: reach the end without falling."
+keywords = ["obby", "parkour", "tower of"]
+vendor_categories = ["Obby & Platformer"]
+
+[terms.loop_tower_defense]
+facet = "core_loop"
+label = "Tower defense"
+description = "Place units along a path to stop waves of enemies."
+keywords = ["tower defense", "tower defence", "td"]
+vendor_categories = ["Tower Defense"]
+
+[terms.loop_survival]
+facet = "core_loop"
+label = "Survival"
+description = "Stay alive against hunger, enemies or a disaster, usually in rounds or days."
+keywords = ["survival", "survive"]
+vendor_categories = ["Survival"]
+
+[terms.loop_horror]
+facet = "core_loop"
+label = "Horror escape"
+description = "Escape or hide from a monster; tension is the point."
+keywords = ["horror", "scary"]
+vendor_categories = ["Horror"]
+
+[terms.loop_roleplay]
+facet = "core_loop"
+label = "Roleplay"
+description = "Act out a life or a job in a shared town; no win condition."
+keywords = ["roleplay", "rp"]
+vendor_categories = ["Roleplay & Avatar Sim"]
+
+[terms.loop_hangout]
+facet = "core_loop"
+label = "Hangout"
+description = "A place to meet and chat; the players are the content."
+keywords = ["hangout", "vibe"]
+vendor_categories = ["Social"]
+
+[terms.loop_fighting]
+facet = "core_loop"
+label = "Fighting"
+description = "Player-against-player combat in an arena."
+keywords = ["battle", "battlegrounds", "fighting", "arena", "brawl"]
+vendor_categories = ["Battlegrounds & Fighting"]
+
+[terms.loop_shooter]
+facet = "core_loop"
+label = "Shooter"
+description = "Aim-and-shoot combat, in rounds or open play."
+keywords = ["shooter", "fps", "gun", "guns"]
+vendor_categories = ["Shooter"]
+
+[terms.loop_racing]
+facet = "core_loop"
+label = "Racing"
+description = "Finish first, or beat a time."
+keywords = ["racing", "race", "drift"]
+vendor_categories = ["Racing"]
+
+[terms.loop_rng]
+facet = "core_loop"
+label = "RNG rolling"
+description = "Roll for random rarities; the roll itself is the game."
+keywords = ["rng", "roll", "rolls"]
+
+[terms.loop_farming]
+facet = "core_loop"
+label = "Farming"
+description = "Plant, wait, harvest, sell, expand."
+keywords = ["farm", "farming", "garden", "harvest"]
+
+[terms.loop_catching]
+facet = "core_loop"
+label = "Catching"
+description = "Find and catch creatures to keep, show or use."
+keywords = ["catch", "catchers", "catching"]
+
+[terms.loop_incremental]
+facet = "core_loop"
+label = "Incremental"
+description = "Numbers go up, mostly on their own; decisions are about what to buy next."
+keywords = ["idle", "clicker", "incremental"]
+vendor_categories = ["Idle"]
+
+[terms.loop_rpg]
+facet = "core_loop"
+label = "RPG"
+description = "Fight, level a character, get better gear."
+keywords = ["rpg", "quest", "dungeon"]
+vendor_categories = ["RPG"]
+
+[terms.loop_adventure]
+facet = "core_loop"
+label = "Story adventure"
+description = "Play through a set story or chapter."
+keywords = ["story", "chapter"]
+vendor_categories = ["Story"]
+
+[terms.loop_party]
+facet = "core_loop"
+label = "Party minigames"
+description = "Short rounds of different small games."
+keywords = ["minigames", "party"]
+vendor_categories = ["Minigame"]
+
+[terms.loop_puzzle]
+facet = "core_loop"
+label = "Puzzle"
+description = "Work out a solution; thinking over reflexes."
+keywords = ["puzzle", "riddle"]
+vendor_categories = ["Puzzle"]
+
+[terms.loop_steal]
+facet = "core_loop"
+label = "Steal and defend"
+description = "Take things from other players' bases and protect your own."
+keywords = ["steal", "heist", "raid", "rob"]
+
+[terms.loop_merge]
+facet = "core_loop"
+label = "Merge"
+description = "Combine two of the same thing into a better one."
+keywords = ["merge"]
+
+[terms.loop_sandbox]
+facet = "core_loop"
+label = "Sandbox"
+description = "Tools and space to make your own fun."
+keywords = ["sandbox"]
+vendor_categories = ["Sandbox"]
+
+# ----------------------------------------------------------------------------- main actions
+[terms.act_collecting]
+facet = "action"
+label = "Collecting"
+description = "Picking things up is the main thing you do."
+keywords = ["collect", "collector"]
+
+[terms.act_hatching]
+facet = "action"
+label = "Hatching"
+description = "Opening eggs or capsules for a random result."
+keywords = ["hatch", "hatching", "hatchers"]
+
+[terms.act_fishing]
+facet = "action"
+label = "Fishing"
+description = "Cast, wait, reel in."
+keywords = ["fishing", "fisch"]
+
+[terms.act_mining]
+facet = "action"
+label = "Mining"
+description = "Dig through blocks or ore."
+keywords = ["mine", "mining", "dig", "digging"]
+
+[terms.act_cooking]
+facet = "action"
+label = "Cooking and serving"
+description = "Make food and serve customers."
+keywords = ["cooking", "restaurant", "cafe", "bakery", "pizza"]
+
+[terms.act_driving]
+facet = "action"
+label = "Driving"
+description = "Being in a vehicle is the main thing you do."
+keywords = ["driving", "drive", "car", "cars"]
+vendor_categories = ["Vehicle Sim"]
+
+[terms.act_crafting]
+facet = "action"
+label = "Crafting"
+description = "Combining materials into items."
+keywords = ["craft", "crafting", "forge"]
+
+[terms.act_trading]
+facet = "action"
+label = "Trading"
+description = "Swapping items with other players is a main activity."
+keywords = ["trade", "trading"]
+
+[terms.act_clicking]
+facet = "action"
+label = "Clicking"
+description = "Tapping as fast or as often as possible."
+keywords = ["click", "tapping", "tap"]
+
+# ----------------------------------------------------------------------------- progression
+[terms.prog_rebirth]
+facet = "progression"
+label = "Rebirth"
+description = "Reset progress in exchange for a permanent multiplier."
+keywords = ["rebirth", "prestige"]
+
+[terms.prog_zones]
+facet = "progression"
+label = "Unlockable zones"
+description = "New areas open as you progress."
+
+[terms.prog_levels]
+facet = "progression"
+label = "Levels and stats"
+description = "A character that gets stronger with experience."
+
+[terms.prog_upgrades]
+facet = "progression"
+label = "Upgrade tree"
+description = "Spend currency on permanent improvements."
+
+[terms.prog_leaderboard]
+facet = "progression"
+label = "Leaderboards"
+description = "Ranking against other players is a goal in itself."
+
+[terms.prog_offline]
+facet = "progression"
+label = "Offline earnings"
+description = "Progress continues while you are away."
+
+# ----------------------------------------------------------------------------- collection
+[terms.col_pets]
+facet = "collection"
+label = "Pets"
+description = "Creatures that follow you and boost what you do."
+keywords = ["pet", "pets"]
+
+[terms.col_creatures]
+facet = "collection"
+label = "Creatures"
+description = "A set of monsters or animals to complete."
+keywords = ["monster", "monsters", "creature", "creatures"]
+
+[terms.col_rarity]
+facet = "collection"
+label = "Rarity tiers"
+description = "Common to mythic: the rare ones are the goal."
+
+[terms.col_index]
+facet = "collection"
+label = "Collection book"
+description = "An index that shows what you have and what is missing."
+
+[terms.col_mutations]
+facet = "collection"
+label = "Mutations and variants"
+description = "The same thing in shiny, giant, golden and other versions."
+
+# ----------------------------------------------------------------------------- building
+[terms.build_base]
+facet = "building"
+label = "Base building"
+description = "You shape your own base."
+keywords = ["base", "builder"]
+
+[terms.build_plot]
+facet = "building"
+label = "Own plot"
+description = "Every player gets a plot that is theirs."
+
+[terms.build_decoration]
+facet = "building"
+label = "Decoration"
+description = "Making a space look good is part of the fun."
+keywords = ["house", "home", "decorate"]
+
+[terms.build_automation]
+facet = "building"
+label = "Automation"
+description = "Conveyors, droppers or machines that work for you."
+keywords = ["factory", "conveyor"]
+
+# ----------------------------------------------------------------------------- exploration
+[terms.explore_open_world]
+facet = "exploration"
+label = "Open world"
+description = "One large map to roam."
+keywords = ["island", "islands", "open world"]
+vendor_categories = ["Open World Action", "Open World & Survival RPG"]
+
+[terms.explore_secrets]
+facet = "exploration"
+label = "Secrets"
+description = "Hidden things reward looking around."
+
+# ----------------------------------------------------------------------------- social
+[terms.social_coop]
+facet = "social"
+label = "Co-op"
+description = "Players work together against the game."
+
+[terms.social_pvp]
+facet = "social"
+label = "PvP"
+description = "Players compete directly."
+keywords = ["pvp", "versus", "vs"]
+vendor_categories = ["Deathmatch Shooter"]
+
+[terms.social_visiting]
+facet = "social"
+label = "Visiting bases"
+description = "Other players' bases are part of your game."
+
+[terms.social_teams]
+facet = "social"
+label = "Teams or clans"
+description = "Lasting groups with shared goals."
+keywords = ["clan", "clans", "guild"]
+
+# ----------------------------------------------------------------------------- onboarding
+[terms.onb_instant]
+facet = "onboarding"
+label = "Instant action"
+description = "You are doing the core thing within 30 seconds."
+
+[terms.onb_tutorial]
+facet = "onboarding"
+label = "Guided tutorial"
+description = "The game walks you through the first steps."
+
+[terms.onb_starter_gift]
+facet = "onboarding"
+label = "Starter gift"
+description = "A free reward right at the start."
+
+# ----------------------------------------------------------------------------- replayability
+[terms.rep_events]
+facet = "replayability"
+label = "Timed events"
+description = "Things that only happen for a limited time."
+
+[terms.rep_random]
+facet = "replayability"
+label = "Random outcomes"
+description = "Luck makes each session different."
+
+[terms.rep_endless]
+facet = "replayability"
+label = "Endless scaling"
+description = "There is always a bigger number to reach."
+keywords = ["infinite", "endless"]
+
+[terms.rep_rounds]
+facet = "replayability"
+label = "Short rounds"
+description = "A session is many quick rounds."
+
+# ----------------------------------------------------------------------------- theme
+[terms.theme_dinosaurs]
+facet = "theme"
+label = "Dinosaurs"
+description = "Dinosaurs are the subject."
+keywords = ["dino", "dinos", "dinosaur", "dinosaurs", "jurassic"]
+
+[terms.theme_animals]
+facet = "theme"
+label = "Animals"
+description = "Animals are the subject."
+keywords = ["animal", "animals", "zoo", "llama", "otter", "penguin", "panda", "hamster", "gecko", "cat", "dog"]
+vendor_categories = ["Animal Sim"]
+
+[terms.theme_anime]
+facet = "theme"
+label = "Anime"
+description = "Anime characters or style."
+keywords = ["anime"]
+
+[terms.theme_food]
+facet = "theme"
+label = "Food"
+description = "Food is the subject."
+keywords = ["food", "taco", "burger", "candy"]
+
+[terms.theme_space]
+facet = "theme"
+label = "Space"
+description = "Space, planets, rockets."
+keywords = ["space", "cosmic", "comet", "rocket", "galaxy"]
+
+[terms.theme_fantasy]
+facet = "theme"
+label = "Fantasy"
+description = "Wizards, knights, dragons."
+keywords = ["wizard", "knight", "dragon", "magic", "kingdom"]
+
+[terms.theme_pirates]
+facet = "theme"
+label = "Pirates"
+description = "Ships, treasure, the sea."
+keywords = ["pirate", "pirates"]
+
+[terms.theme_spooky]
+facet = "theme"
+label = "Spooky"
+description = "Ghosts and monsters, played for fun rather than fear."
+keywords = ["ghost", "ghosts", "zombie", "zombies", "shadow"]
+
+[terms.theme_robots]
+facet = "theme"
+label = "Robots"
+description = "Robots and machines."
+keywords = ["robot", "robots", "mech"]
+
+[terms.theme_ninja]
+facet = "theme"
+label = "Ninja"
+description = "Ninjas and martial arts."
+keywords = ["ninja", "ninjas"]
+
+[terms.theme_slime]
+facet = "theme"
+label = "Slime and blobs"
+description = "Soft, silly creatures."
+keywords = ["slime", "slimes"]
+
+[terms.theme_town]
+facet = "theme"
+label = "Town and school"
+description = "Everyday places: a town, a school, a shop."
+keywords = ["town", "city", "school"]
+
+# ----------------------------------------------------------------------------- audience
+[terms.aud_young]
+facet = "audience"
+label = "Young children"
+description = "Simple controls and goals; works for under-10s."
+
+[terms.aud_teens]
+facet = "audience"
+label = "Teens"
+description = "Skill, competition or social status matter."
+
+[terms.aud_broad]
+facet = "audience"
+label = "Broad"
+description = "Nothing about it narrows the audience."

@@ -1,0 +1,117 @@
+# Market Intel settings. Committed to git, so NO secrets here (keys go in .env).
+# Every number below is a tunable starting value, not a proven truth.
+
+[app]
+# Sent on every request. Providers require a descriptive User-Agent.
+user_agent = "market-intel/0.1 (research tool)"
+# Master switch. Live (non-synthetic) collection is refused while this is false. A provider
+# ALSO needs its written permission recorded below ([permissions.<name>]) and an API key.
+live_collection_enabled = false
+# Which source the live database is read with (scores, API, dashboard).
+live_source = "ccucheck"
+
+[paths]
+# Empty = %LOCALAPPDATA%\MarketIntel (outside OneDrive: syncing a live SQLite file can corrupt it).
+data_dir = ""
+# Relative paths are relative to the project root. This folder IS synced (that's the point of a backup).
+backup_dir = "backups"
+backup_keep = 14
+
+# --- Providers ---------------------------------------------------------------
+[providers.ccucheck]
+base_url = "https://ccucheck.com/api/v1"
+daily_limit = 1000      # provider allowance per account per UTC day
+ceiling = 800           # our own hard ceiling (leaves headroom)
+per_minute = 60
+history_window_days = 30  # free key: history requests beyond this are refused
+
+[providers.synthetic]
+# The in-process fake vendor used for development, tests and the demo. Same limits as CCUCheck
+# so the demo exercises the budget logic realistically.
+base_url = "https://synthetic.invalid/api/v1"
+daily_limit = 1000
+ceiling = 800
+per_minute = 60
+history_window_days = 30
+
+# Permissions recorded from written provider answers.
+# All must be true before live collection is allowed for that provider.
+[permissions.ccucheck]
+store_long_term = false
+derived_analytics = false
+answer_reference = ""   # where the written answer is kept, e.g. "email 2026-12-10"
+ai_processing = false   # may excerpts go into an AI evidence pack? (`mi pack export`)
+
+[permissions.bloxscout]
+store_long_term = false
+derived_analytics = false
+answer_reference = ""
+ai_processing = false
+
+# --- Budget priorities -------------------------------------------------------
+# A job of a given priority may only reserve a request while today's usage is below
+# ceiling * fraction. Lower-value jobs therefore stop first, leaving room for history.
+[budget.priority_fractions]
+history = 1.00
+lists = 0.90
+stats = 0.80
+changes = 0.70
+search = 0.60
+
+# --- Collection --------------------------------------------------------------
+[tiers]
+hot_max = 120    # hourly history, refreshed daily
+warm_max = 400   # daily history via /compare (8 games per request), refreshed daily
+dormant_after_days = 14  # not seen on any list for this long: stop fetching
+
+[history]
+overlap_days = 1  # every per-game fetch re-reads 1 day we already have, so nothing slips between runs
+refresh_minutes = 1440  # each followed game's history is fetched at most once per this period
+
+# Minutes between runs of each job (a job only runs when it is due).
+[schedule]
+charts = 60
+rising = 240
+top = 360
+tiering = 60
+# The history jobs are *checked* hourly but fetch a game only when its last fetch is older than
+# [history] refresh_minutes. So a newly promoted game gets data within the hour, a run that was
+# cut short resumes an hour later, and the daily request count stays one per game.
+hot_history = 60
+warm_history = 60
+stats = 1440
+changes = 10080
+search = 1440
+
+[search]
+keywords = [
+  "dino", "dinosaur", "pet", "tycoon", "obby", "simulator", "catch", "zoo", "farm", "fishing",
+  "egg", "hatch", "survival", "horror", "tower defense", "anime", "rng", "steal", "base", "defense",
+  "parkour", "racing", "cooking", "restaurant", "mining", "merge", "idle", "clicker", "roleplay", "school",
+]
+
+[rising]
+min_players = 100   # CCUCheck's minimum allowed value
+limit = 100
+
+[top]
+pages = 10          # 10 x 100 = top 1,000
+page_size = 100
+
+[charts]
+limit = 100
+
+# --- Trend method (Phase 2) ---------------------------------------------------
+# Every threshold of the method has a default in src/marketintel/analysis/params.py and can be
+# overridden here. They are starting values chosen by judgment (hypotheses), not findings.
+# If you change one, change `version` too: every score run records the version it used.
+[method]
+version = "2026.12-3"
+k = 100.0                   # damping constant in players: G = ln((R + k) / (B + k))
+min_matched_share = 0.75    # R-vs-B needs 54 of 72 matched hours
+slope_threshold = 0.02      # "sustained": about +2 % a day over 14 days
+refresh_minutes = 360       # `mi collect` recomputes scores when the last run is older than this
+
+# --- Lease (prevents overlapping collector runs) ------------------------------
+[lease]
+ttl_seconds = 900   # a lease not renewed for 15 min is considered abandoned (crashed run)

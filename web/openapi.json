@@ -1,0 +1,4927 @@
+{
+  "components": {
+    "schemas": {
+      "Category": {
+        "properties": {
+          "eligible": {
+            "title": "Eligible",
+            "type": "integer"
+          },
+          "key": {
+            "title": "Key",
+            "type": "string"
+          },
+          "listed": {
+            "title": "Listed",
+            "type": "integer"
+          },
+          "members": {
+            "items": {
+              "$ref": "#/components/schemas/Member"
+            },
+            "title": "Members",
+            "type": "array"
+          },
+          "rule": {
+            "title": "Rule",
+            "type": "string"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          },
+          "tracked": {
+            "title": "Tracked",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "key",
+          "title",
+          "rule",
+          "eligible",
+          "listed",
+          "tracked",
+          "members"
+        ],
+        "title": "Category",
+        "type": "object"
+      },
+      "CategorySummary": {
+        "properties": {
+          "eligible": {
+            "title": "Eligible",
+            "type": "integer"
+          },
+          "key": {
+            "title": "Key",
+            "type": "string"
+          },
+          "listed": {
+            "title": "Listed",
+            "type": "integer"
+          },
+          "rule": {
+            "title": "Rule",
+            "type": "string"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          }
+        },
+        "required": [
+          "key",
+          "title",
+          "rule",
+          "eligible",
+          "listed"
+        ],
+        "title": "CategorySummary",
+        "type": "object"
+      },
+      "Compare": {
+        "properties": {
+          "days": {
+            "items": {
+              "type": "integer"
+            },
+            "title": "Days",
+            "type": "array"
+          },
+          "games": {
+            "items": {
+              "$ref": "#/components/schemas/CompareGame"
+            },
+            "title": "Games",
+            "type": "array"
+          }
+        },
+        "required": [
+          "days",
+          "games"
+        ],
+        "title": "Compare",
+        "type": "object"
+      },
+      "CompareGame": {
+        "properties": {
+          "basis": {
+            "enum": [
+              "hour",
+              "day"
+            ],
+            "title": "Basis",
+            "type": "string"
+          },
+          "game": {
+            "$ref": "#/components/schemas/GameRef"
+          },
+          "growth": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Growth"
+          },
+          "labels": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Labels",
+            "type": "array"
+          },
+          "recent_mean": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Recent Mean"
+          },
+          "slope14": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Slope14"
+          },
+          "values": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "title": "Values",
+            "type": "array"
+          }
+        },
+        "required": [
+          "game",
+          "basis",
+          "values",
+          "recent_mean",
+          "growth",
+          "slope14",
+          "labels"
+        ],
+        "title": "CompareGame",
+        "type": "object"
+      },
+      "CountMarkRequest": {
+        "properties": {
+          "mark": {
+            "anyOf": [
+              {
+                "enum": [
+                  "distrust",
+                  "trust"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Mark"
+          },
+          "note": {
+            "default": "",
+            "title": "Note",
+            "type": "string"
+          }
+        },
+        "required": [
+          "mark"
+        ],
+        "title": "CountMarkRequest",
+        "type": "object"
+      },
+      "CountTrust": {
+        "description": "Is the player count believable? The method's signs (a hypothesis) and the owner's mark.",
+        "properties": {
+          "flagged": {
+            "title": "Flagged",
+            "type": "boolean"
+          },
+          "mark": {
+            "anyOf": [
+              {
+                "enum": [
+                  "distrust",
+                  "trust"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Mark"
+          },
+          "marked_at": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Marked At"
+          },
+          "note": {
+            "title": "Note",
+            "type": "string"
+          },
+          "reasons": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Reasons",
+            "type": "array"
+          },
+          "session_minutes": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Session Minutes"
+          },
+          "set_aside": {
+            "title": "Set Aside",
+            "type": "boolean"
+          },
+          "signs": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Signs",
+            "type": "array"
+          },
+          "swing_days": {
+            "title": "Swing Days",
+            "type": "integer"
+          },
+          "swing_ratio": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Swing Ratio"
+          }
+        },
+        "required": [
+          "flagged",
+          "signs",
+          "reasons",
+          "swing_ratio",
+          "swing_days",
+          "session_minutes",
+          "mark",
+          "note",
+          "marked_at",
+          "set_aside"
+        ],
+        "title": "CountTrust",
+        "type": "object"
+      },
+      "Created": {
+        "properties": {
+          "id": {
+            "title": "Id",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "id"
+        ],
+        "title": "Created",
+        "type": "object"
+      },
+      "ExplanationLine": {
+        "properties": {
+          "evidence": {
+            "enum": [
+              "observed",
+              "derived",
+              "inferred",
+              "hypothesis",
+              "opinion"
+            ],
+            "title": "Evidence",
+            "type": "string"
+          },
+          "text": {
+            "title": "Text",
+            "type": "string"
+          }
+        },
+        "required": [
+          "text",
+          "evidence"
+        ],
+        "title": "ExplanationLine",
+        "type": "object"
+      },
+      "GameDetail": {
+        "properties": {
+          "count": {
+            "$ref": "#/components/schemas/CountTrust"
+          },
+          "created_on_roblox": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Created On Roblox"
+          },
+          "creator_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Creator Name"
+          },
+          "creator_type": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Creator Type"
+          },
+          "first_discovered_at": {
+            "title": "First Discovered At",
+            "type": "integer"
+          },
+          "first_discovered_via": {
+            "title": "First Discovered Via",
+            "type": "string"
+          },
+          "game": {
+            "$ref": "#/components/schemas/GameRef"
+          },
+          "memberships": {
+            "items": {
+              "$ref": "#/components/schemas/Membership"
+            },
+            "title": "Memberships",
+            "type": "array"
+          },
+          "notes": {
+            "items": {
+              "$ref": "#/components/schemas/PlayNote"
+            },
+            "title": "Notes",
+            "type": "array"
+          },
+          "planted_pattern": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Planted Pattern"
+          },
+          "predictions": {
+            "items": {
+              "$ref": "#/components/schemas/Prediction"
+            },
+            "title": "Predictions",
+            "type": "array"
+          },
+          "score": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Score"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "stats": {
+            "$ref": "#/components/schemas/Stats"
+          },
+          "tags": {
+            "items": {
+              "$ref": "#/components/schemas/GameTag"
+            },
+            "title": "Tags",
+            "type": "array"
+          },
+          "tier_reason": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Tier Reason"
+          },
+          "universe_id": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Universe Id"
+          },
+          "updated_on_roblox": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Updated On Roblox"
+          },
+          "watch": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/WatchInfo"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "game",
+          "universe_id",
+          "creator_name",
+          "creator_type",
+          "created_on_roblox",
+          "updated_on_roblox",
+          "first_discovered_at",
+          "first_discovered_via",
+          "tier_reason",
+          "stats",
+          "score",
+          "count",
+          "memberships",
+          "watch",
+          "planted_pattern",
+          "tags",
+          "notes",
+          "predictions"
+        ],
+        "title": "GameDetail",
+        "type": "object"
+      },
+      "GameRef": {
+        "properties": {
+          "game_id": {
+            "title": "Game Id",
+            "type": "integer"
+          },
+          "genre": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Genre"
+          },
+          "name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Name"
+          },
+          "place_id": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Place Id"
+          },
+          "tier": {
+            "title": "Tier",
+            "type": "string"
+          }
+        },
+        "required": [
+          "game_id",
+          "place_id",
+          "name",
+          "genre",
+          "tier"
+        ],
+        "title": "GameRef",
+        "type": "object"
+      },
+      "GameRow": {
+        "properties": {
+          "categories": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Categories",
+            "type": "array"
+          },
+          "confidence": {
+            "anyOf": [
+              {
+                "enum": [
+                  "high",
+                  "medium",
+                  "low"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Confidence"
+          },
+          "game": {
+            "$ref": "#/components/schemas/GameRef"
+          },
+          "growth": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Growth"
+          },
+          "labels": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Labels",
+            "type": "array"
+          },
+          "momentum": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Momentum"
+          },
+          "recent_mean": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Recent Mean"
+          },
+          "slope14": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Slope14"
+          },
+          "watched": {
+            "title": "Watched",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "game",
+          "recent_mean",
+          "growth",
+          "slope14",
+          "momentum",
+          "confidence",
+          "labels",
+          "categories",
+          "watched"
+        ],
+        "title": "GameRow",
+        "type": "object"
+      },
+      "GameTag": {
+        "properties": {
+          "decision": {
+            "anyOf": [
+              {
+                "enum": [
+                  "accepted",
+                  "rejected"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Decision"
+          },
+          "evidence": {
+            "enum": [
+              "observed",
+              "derived",
+              "inferred",
+              "hypothesis",
+              "opinion"
+            ],
+            "title": "Evidence",
+            "type": "string"
+          },
+          "facet": {
+            "title": "Facet",
+            "type": "string"
+          },
+          "facet_title": {
+            "title": "Facet Title",
+            "type": "string"
+          },
+          "label": {
+            "title": "Label",
+            "type": "string"
+          },
+          "sources": {
+            "items": {
+              "$ref": "#/components/schemas/TagSource"
+            },
+            "title": "Sources",
+            "type": "array"
+          },
+          "status": {
+            "enum": [
+              "applied",
+              "proposed",
+              "rejected"
+            ],
+            "title": "Status",
+            "type": "string"
+          },
+          "term": {
+            "title": "Term",
+            "type": "string"
+          }
+        },
+        "required": [
+          "term",
+          "label",
+          "facet",
+          "facet_title",
+          "status",
+          "decision",
+          "evidence",
+          "sources"
+        ],
+        "title": "GameTag",
+        "type": "object"
+      },
+      "GamesPage": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/GameRow"
+            },
+            "title": "Items",
+            "type": "array"
+          },
+          "total": {
+            "title": "Total",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "total",
+          "items"
+        ],
+        "title": "GamesPage",
+        "type": "object"
+      },
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "title": "Detail",
+            "type": "array"
+          }
+        },
+        "title": "HTTPValidationError",
+        "type": "object"
+      },
+      "Health": {
+        "properties": {
+          "budget_ceiling": {
+            "title": "Budget Ceiling",
+            "type": "integer"
+          },
+          "budget_provider_used": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Budget Provider Used"
+          },
+          "budget_reserved": {
+            "title": "Budget Reserved",
+            "type": "integer"
+          },
+          "budget_used": {
+            "title": "Budget Used",
+            "type": "integer"
+          },
+          "chart_hours_missing_24h": {
+            "title": "Chart Hours Missing 24H",
+            "type": "integer"
+          },
+          "errors_24h": {
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "title": "Errors 24H",
+            "type": "object"
+          },
+          "fetches_24h": {
+            "title": "Fetches 24H",
+            "type": "integer"
+          },
+          "games_total": {
+            "title": "Games Total",
+            "type": "integer"
+          },
+          "hot_hours_7d": {
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "title": "Hot Hours 7D",
+            "type": "object"
+          },
+          "jobs": {
+            "items": {
+              "$ref": "#/components/schemas/JobHealth"
+            },
+            "title": "Jobs",
+            "type": "array"
+          },
+          "last_backup": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Last Backup"
+          },
+          "last_backup_verified": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Last Backup Verified"
+          },
+          "lease": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Lease"
+          },
+          "mode": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Mode"
+          },
+          "now": {
+            "title": "Now",
+            "type": "integer"
+          },
+          "permanent_gaps": {
+            "title": "Permanent Gaps",
+            "type": "integer"
+          },
+          "problems": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Problems",
+            "type": "array"
+          },
+          "schema_version": {
+            "title": "Schema Version",
+            "type": "integer"
+          },
+          "series_rows": {
+            "title": "Series Rows",
+            "type": "integer"
+          },
+          "source": {
+            "title": "Source",
+            "type": "string"
+          },
+          "stale_coverage": {
+            "title": "Stale Coverage",
+            "type": "integer"
+          },
+          "tiers": {
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "title": "Tiers",
+            "type": "object"
+          }
+        },
+        "required": [
+          "mode",
+          "schema_version",
+          "source",
+          "now",
+          "jobs",
+          "budget_used",
+          "budget_reserved",
+          "budget_ceiling",
+          "budget_provider_used",
+          "errors_24h",
+          "fetches_24h",
+          "tiers",
+          "hot_hours_7d",
+          "stale_coverage",
+          "permanent_gaps",
+          "chart_hours_missing_24h",
+          "lease",
+          "last_backup",
+          "last_backup_verified",
+          "games_total",
+          "series_rows",
+          "problems"
+        ],
+        "title": "Health",
+        "type": "object"
+      },
+      "Idea": {
+        "properties": {
+          "created_at": {
+            "title": "Created At",
+            "type": "integer"
+          },
+          "idea_id": {
+            "title": "Idea Id",
+            "type": "integer"
+          },
+          "notes": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Notes"
+          },
+          "pitch": {
+            "title": "Pitch",
+            "type": "string"
+          },
+          "references": {
+            "title": "References",
+            "type": "integer"
+          },
+          "reports": {
+            "title": "Reports",
+            "type": "integer"
+          },
+          "status": {
+            "enum": [
+              "exploring",
+              "pursue",
+              "park",
+              "drop"
+            ],
+            "title": "Status",
+            "type": "string"
+          },
+          "status_at": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Status At"
+          },
+          "tags": {
+            "items": {
+              "$ref": "#/components/schemas/IdeaTag"
+            },
+            "title": "Tags",
+            "type": "array"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          },
+          "updated_at": {
+            "title": "Updated At",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "idea_id",
+          "title",
+          "pitch",
+          "notes",
+          "status",
+          "status_at",
+          "tags",
+          "references",
+          "reports",
+          "created_at",
+          "updated_at"
+        ],
+        "title": "Idea",
+        "type": "object"
+      },
+      "IdeaContext": {
+        "properties": {
+          "attribution": {
+            "title": "Attribution",
+            "type": "string"
+          },
+          "data_as_of": {
+            "title": "Data As Of",
+            "type": "integer"
+          },
+          "games_tracked": {
+            "title": "Games Tracked",
+            "type": "integer"
+          },
+          "limitations": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Limitations",
+            "type": "array"
+          },
+          "mode": {
+            "title": "Mode",
+            "type": "string"
+          },
+          "score_run": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ScoreRun"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "source": {
+            "title": "Source",
+            "type": "string"
+          },
+          "taxonomy_version": {
+            "title": "Taxonomy Version",
+            "type": "string"
+          }
+        },
+        "required": [
+          "source",
+          "mode",
+          "data_as_of",
+          "score_run",
+          "taxonomy_version",
+          "games_tracked",
+          "attribution",
+          "limitations"
+        ],
+        "title": "IdeaContext",
+        "type": "object"
+      },
+      "IdeaDetail": {
+        "properties": {
+          "evidence": {
+            "$ref": "#/components/schemas/IdeaEvidence"
+          },
+          "idea": {
+            "$ref": "#/components/schemas/Idea"
+          },
+          "reports": {
+            "items": {
+              "$ref": "#/components/schemas/IdeaReport"
+            },
+            "title": "Reports",
+            "type": "array"
+          }
+        },
+        "required": [
+          "idea",
+          "evidence",
+          "reports"
+        ],
+        "title": "IdeaDetail",
+        "type": "object"
+      },
+      "IdeaEvidence": {
+        "properties": {
+          "comparables": {
+            "items": {
+              "$ref": "#/components/schemas/IdeaGame"
+            },
+            "title": "Comparables",
+            "type": "array"
+          },
+          "context": {
+            "$ref": "#/components/schemas/IdeaContext"
+          },
+          "gaps": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Gaps",
+            "type": "array"
+          },
+          "ladder": {
+            "items": {
+              "$ref": "#/components/schemas/IdeaLadderStep"
+            },
+            "title": "Ladder",
+            "type": "array"
+          },
+          "notes": {
+            "items": {
+              "$ref": "#/components/schemas/IdeaNote"
+            },
+            "title": "Notes",
+            "type": "array"
+          },
+          "predictions": {
+            "items": {
+              "$ref": "#/components/schemas/IdeaPrediction"
+            },
+            "title": "Predictions",
+            "type": "array"
+          },
+          "references": {
+            "items": {
+              "$ref": "#/components/schemas/IdeaGame"
+            },
+            "title": "References",
+            "type": "array"
+          },
+          "tags": {
+            "items": {
+              "$ref": "#/components/schemas/IdeaTagEvidence"
+            },
+            "title": "Tags",
+            "type": "array"
+          }
+        },
+        "required": [
+          "context",
+          "tags",
+          "ladder",
+          "comparables",
+          "references",
+          "notes",
+          "predictions",
+          "gaps"
+        ],
+        "title": "IdeaEvidence",
+        "type": "object"
+      },
+      "IdeaGame": {
+        "properties": {
+          "categories": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Categories",
+            "type": "array"
+          },
+          "confidence": {
+            "anyOf": [
+              {
+                "enum": [
+                  "high",
+                  "medium",
+                  "low"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Confidence"
+          },
+          "game": {
+            "$ref": "#/components/schemas/GameRef"
+          },
+          "growth": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Growth"
+          },
+          "labels": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Labels",
+            "type": "array"
+          },
+          "momentum": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Momentum"
+          },
+          "note": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Note"
+          },
+          "players": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Players"
+          },
+          "players_basis": {
+            "anyOf": [
+              {
+                "enum": [
+                  "recent_mean",
+                  "latest"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Players Basis"
+          },
+          "shared": {
+            "items": {
+              "$ref": "#/components/schemas/IdeaSharedTag"
+            },
+            "title": "Shared",
+            "type": "array"
+          },
+          "slope14": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Slope14"
+          }
+        },
+        "required": [
+          "game",
+          "shared",
+          "players",
+          "players_basis",
+          "growth",
+          "slope14",
+          "momentum",
+          "confidence",
+          "labels",
+          "categories",
+          "note"
+        ],
+        "title": "IdeaGame",
+        "type": "object"
+      },
+      "IdeaLadderStep": {
+        "properties": {
+          "at_least": {
+            "title": "At Least",
+            "type": "integer"
+          },
+          "games": {
+            "title": "Games",
+            "type": "integer"
+          },
+          "players": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Players"
+          }
+        },
+        "required": [
+          "at_least",
+          "games",
+          "players"
+        ],
+        "title": "IdeaLadderStep",
+        "type": "object"
+      },
+      "IdeaNote": {
+        "properties": {
+          "game": {
+            "$ref": "#/components/schemas/GameRef"
+          },
+          "minutes": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Minutes"
+          },
+          "notes": {
+            "title": "Notes",
+            "type": "string"
+          },
+          "played_at": {
+            "title": "Played At",
+            "type": "integer"
+          },
+          "rating": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Rating"
+          }
+        },
+        "required": [
+          "game",
+          "played_at",
+          "rating",
+          "minutes",
+          "notes"
+        ],
+        "title": "IdeaNote",
+        "type": "object"
+      },
+      "IdeaPrediction": {
+        "properties": {
+          "actual": {
+            "anyOf": [
+              {
+                "enum": [
+                  "grow",
+                  "hold",
+                  "fall"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Actual"
+          },
+          "correct": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Correct"
+          },
+          "expect": {
+            "enum": [
+              "grow",
+              "hold",
+              "fall"
+            ],
+            "title": "Expect",
+            "type": "string"
+          },
+          "game": {
+            "$ref": "#/components/schemas/GameRef"
+          },
+          "horizon_days": {
+            "title": "Horizon Days",
+            "type": "integer"
+          },
+          "made_at": {
+            "title": "Made At",
+            "type": "integer"
+          },
+          "status": {
+            "enum": [
+              "open",
+              "checked",
+              "unresolvable"
+            ],
+            "title": "Status",
+            "type": "string"
+          }
+        },
+        "required": [
+          "game",
+          "made_at",
+          "expect",
+          "horizon_days",
+          "status",
+          "actual",
+          "correct"
+        ],
+        "title": "IdeaPrediction",
+        "type": "object"
+      },
+      "IdeaReferenceRequest": {
+        "properties": {
+          "note": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Note"
+          }
+        },
+        "title": "IdeaReferenceRequest",
+        "type": "object"
+      },
+      "IdeaReport": {
+        "properties": {
+          "created_at": {
+            "title": "Created At",
+            "type": "integer"
+          },
+          "method_version": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Method Version"
+          },
+          "reasoning": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reasoning"
+          },
+          "report_id": {
+            "title": "Report Id",
+            "type": "integer"
+          },
+          "score_run_id": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Score Run Id"
+          },
+          "verdict": {
+            "anyOf": [
+              {
+                "enum": [
+                  "pursue",
+                  "park",
+                  "drop"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Verdict"
+          }
+        },
+        "required": [
+          "report_id",
+          "created_at",
+          "verdict",
+          "reasoning",
+          "method_version",
+          "score_run_id"
+        ],
+        "title": "IdeaReport",
+        "type": "object"
+      },
+      "IdeaReportRequest": {
+        "properties": {
+          "reasoning": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reasoning"
+          },
+          "verdict": {
+            "anyOf": [
+              {
+                "enum": [
+                  "pursue",
+                  "park",
+                  "drop"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Verdict"
+          }
+        },
+        "title": "IdeaReportRequest",
+        "type": "object"
+      },
+      "IdeaRequest": {
+        "properties": {
+          "notes": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Notes"
+          },
+          "pitch": {
+            "title": "Pitch",
+            "type": "string"
+          },
+          "tags": {
+            "default": [],
+            "items": {
+              "type": "string"
+            },
+            "title": "Tags",
+            "type": "array"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          }
+        },
+        "required": [
+          "title",
+          "pitch"
+        ],
+        "title": "IdeaRequest",
+        "type": "object"
+      },
+      "IdeaSharedTag": {
+        "properties": {
+          "evidence": {
+            "enum": [
+              "observed",
+              "derived",
+              "inferred",
+              "hypothesis",
+              "opinion"
+            ],
+            "title": "Evidence",
+            "type": "string"
+          },
+          "label": {
+            "title": "Label",
+            "type": "string"
+          },
+          "term": {
+            "title": "Term",
+            "type": "string"
+          }
+        },
+        "required": [
+          "term",
+          "label",
+          "evidence"
+        ],
+        "title": "IdeaSharedTag",
+        "type": "object"
+      },
+      "IdeaTag": {
+        "properties": {
+          "facet_title": {
+            "title": "Facet Title",
+            "type": "string"
+          },
+          "label": {
+            "title": "Label",
+            "type": "string"
+          },
+          "term": {
+            "title": "Term",
+            "type": "string"
+          }
+        },
+        "required": [
+          "term",
+          "label",
+          "facet_title"
+        ],
+        "title": "IdeaTag",
+        "type": "object"
+      },
+      "IdeaTagEvidence": {
+        "properties": {
+          "demand": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/TagDemand"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "facet_title": {
+            "title": "Facet Title",
+            "type": "string"
+          },
+          "games": {
+            "title": "Games",
+            "type": "integer"
+          },
+          "label": {
+            "title": "Label",
+            "type": "string"
+          },
+          "players": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Players"
+          },
+          "term": {
+            "title": "Term",
+            "type": "string"
+          }
+        },
+        "required": [
+          "term",
+          "label",
+          "facet_title",
+          "games",
+          "players",
+          "demand"
+        ],
+        "title": "IdeaTagEvidence",
+        "type": "object"
+      },
+      "IndexPoint": {
+        "properties": {
+          "day": {
+            "title": "Day",
+            "type": "integer"
+          },
+          "index_value": {
+            "title": "Index Value",
+            "type": "number"
+          },
+          "link": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Link"
+          },
+          "panel_games": {
+            "title": "Panel Games",
+            "type": "integer"
+          },
+          "segment": {
+            "title": "Segment",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "day",
+          "index_value",
+          "link",
+          "segment",
+          "panel_games"
+        ],
+        "title": "IndexPoint",
+        "type": "object"
+      },
+      "JobHealth": {
+        "properties": {
+          "job": {
+            "title": "Job",
+            "type": "string"
+          },
+          "last_started": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Last Started"
+          },
+          "last_status": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Last Status"
+          },
+          "last_success": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Last Success"
+          },
+          "overdue": {
+            "title": "Overdue",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "job",
+          "last_status",
+          "last_started",
+          "last_success",
+          "overdue"
+        ],
+        "title": "JobHealth",
+        "type": "object"
+      },
+      "Journal": {
+        "properties": {
+          "fall_ratio": {
+            "title": "Fall Ratio",
+            "type": "number"
+          },
+          "grow_ratio": {
+            "title": "Grow Ratio",
+            "type": "number"
+          },
+          "horizons": {
+            "items": {
+              "type": "integer"
+            },
+            "title": "Horizons",
+            "type": "array"
+          },
+          "predictions": {
+            "items": {
+              "$ref": "#/components/schemas/Prediction"
+            },
+            "title": "Predictions",
+            "type": "array"
+          },
+          "summary": {
+            "$ref": "#/components/schemas/JournalSummary"
+          }
+        },
+        "required": [
+          "horizons",
+          "grow_ratio",
+          "fall_ratio",
+          "summary",
+          "predictions"
+        ],
+        "title": "Journal",
+        "type": "object"
+      },
+      "JournalSummary": {
+        "properties": {
+          "checked": {
+            "title": "Checked",
+            "type": "integer"
+          },
+          "correct": {
+            "title": "Correct",
+            "type": "integer"
+          },
+          "hit_rate": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Hit Rate"
+          },
+          "method_checked": {
+            "title": "Method Checked",
+            "type": "integer"
+          },
+          "method_correct": {
+            "title": "Method Correct",
+            "type": "integer"
+          },
+          "method_hit_rate": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Method Hit Rate"
+          },
+          "open": {
+            "title": "Open",
+            "type": "integer"
+          },
+          "unresolvable": {
+            "title": "Unresolvable",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "open",
+          "checked",
+          "unresolvable",
+          "correct",
+          "hit_rate",
+          "method_checked",
+          "method_correct",
+          "method_hit_rate"
+        ],
+        "title": "JournalSummary",
+        "type": "object"
+      },
+      "LessonRequest": {
+        "properties": {
+          "lesson": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Lesson"
+          }
+        },
+        "required": [
+          "lesson"
+        ],
+        "title": "LessonRequest",
+        "type": "object"
+      },
+      "Member": {
+        "properties": {
+          "basis": {
+            "enum": [
+              "hour",
+              "day"
+            ],
+            "title": "Basis",
+            "type": "string"
+          },
+          "confidence": {
+            "enum": [
+              "high",
+              "medium",
+              "low"
+            ],
+            "title": "Confidence",
+            "type": "string"
+          },
+          "early_signal": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Early Signal"
+          },
+          "explanation": {
+            "items": {
+              "$ref": "#/components/schemas/ExplanationLine"
+            },
+            "title": "Explanation",
+            "type": "array"
+          },
+          "game": {
+            "$ref": "#/components/schemas/GameRef"
+          },
+          "growth": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Growth"
+          },
+          "growth_relative": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Growth Relative"
+          },
+          "labels": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Labels",
+            "type": "array"
+          },
+          "matched_share": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Matched Share"
+          },
+          "rank": {
+            "title": "Rank",
+            "type": "integer"
+          },
+          "recent_mean": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Recent Mean"
+          },
+          "score": {
+            "title": "Score",
+            "type": "number"
+          },
+          "slope14": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Slope14"
+          },
+          "spark": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "title": "Spark",
+            "type": "array"
+          }
+        },
+        "required": [
+          "rank",
+          "score",
+          "game",
+          "basis",
+          "confidence",
+          "labels",
+          "recent_mean",
+          "growth",
+          "growth_relative",
+          "slope14",
+          "early_signal",
+          "matched_share",
+          "spark",
+          "explanation"
+        ],
+        "title": "Member",
+        "type": "object"
+      },
+      "Membership": {
+        "properties": {
+          "category": {
+            "title": "Category",
+            "type": "string"
+          },
+          "explanation": {
+            "items": {
+              "$ref": "#/components/schemas/ExplanationLine"
+            },
+            "title": "Explanation",
+            "type": "array"
+          },
+          "listed": {
+            "title": "Listed",
+            "type": "integer"
+          },
+          "rank": {
+            "title": "Rank",
+            "type": "integer"
+          },
+          "score": {
+            "title": "Score",
+            "type": "number"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          }
+        },
+        "required": [
+          "category",
+          "title",
+          "rank",
+          "listed",
+          "score",
+          "explanation"
+        ],
+        "title": "Membership",
+        "type": "object"
+      },
+      "Meta": {
+        "properties": {
+          "attribution": {
+            "title": "Attribution",
+            "type": "string"
+          },
+          "categories": {
+            "items": {
+              "$ref": "#/components/schemas/CategorySummary"
+            },
+            "title": "Categories",
+            "type": "array"
+          },
+          "data_as_of": {
+            "title": "Data As Of",
+            "type": "integer"
+          },
+          "games_tracked": {
+            "title": "Games Tracked",
+            "type": "integer"
+          },
+          "is_demo": {
+            "title": "Is Demo",
+            "type": "boolean"
+          },
+          "limitations": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Limitations",
+            "type": "array"
+          },
+          "mode": {
+            "enum": [
+              "demo",
+              "live"
+            ],
+            "title": "Mode",
+            "type": "string"
+          },
+          "score_run": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ScoreRun"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "source": {
+            "title": "Source",
+            "type": "string"
+          }
+        },
+        "required": [
+          "mode",
+          "source",
+          "is_demo",
+          "data_as_of",
+          "games_tracked",
+          "score_run",
+          "categories",
+          "attribution",
+          "limitations"
+        ],
+        "title": "Meta",
+        "type": "object"
+      },
+      "Overview": {
+        "properties": {
+          "categories": {
+            "items": {
+              "$ref": "#/components/schemas/Category"
+            },
+            "title": "Categories",
+            "type": "array"
+          },
+          "market_index": {
+            "items": {
+              "$ref": "#/components/schemas/IndexPoint"
+            },
+            "title": "Market Index",
+            "type": "array"
+          },
+          "meta": {
+            "$ref": "#/components/schemas/Meta"
+          }
+        },
+        "required": [
+          "meta",
+          "categories",
+          "market_index"
+        ],
+        "title": "Overview",
+        "type": "object"
+      },
+      "PlayNote": {
+        "properties": {
+          "created_at": {
+            "title": "Created At",
+            "type": "integer"
+          },
+          "game_id": {
+            "title": "Game Id",
+            "type": "integer"
+          },
+          "minutes": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Minutes"
+          },
+          "notes": {
+            "title": "Notes",
+            "type": "string"
+          },
+          "played_at": {
+            "title": "Played At",
+            "type": "integer"
+          },
+          "rating": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Rating"
+          },
+          "session_id": {
+            "title": "Session Id",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "session_id",
+          "game_id",
+          "played_at",
+          "minutes",
+          "rating",
+          "notes",
+          "created_at"
+        ],
+        "title": "PlayNote",
+        "type": "object"
+      },
+      "PlayNoteRequest": {
+        "properties": {
+          "minutes": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Minutes"
+          },
+          "notes": {
+            "title": "Notes",
+            "type": "string"
+          },
+          "played_at": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Played At"
+          },
+          "rating": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Rating"
+          },
+          "tags": {
+            "default": [],
+            "items": {
+              "type": "string"
+            },
+            "title": "Tags",
+            "type": "array"
+          }
+        },
+        "required": [
+          "notes"
+        ],
+        "title": "PlayNoteRequest",
+        "type": "object"
+      },
+      "Prediction": {
+        "properties": {
+          "actual": {
+            "anyOf": [
+              {
+                "enum": [
+                  "grow",
+                  "hold",
+                  "fall"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Actual"
+          },
+          "baseline_day": {
+            "title": "Baseline Day",
+            "type": "integer"
+          },
+          "baseline_players": {
+            "title": "Baseline Players",
+            "type": "number"
+          },
+          "checked_at": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Checked At"
+          },
+          "correct": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Correct"
+          },
+          "due_day": {
+            "title": "Due Day",
+            "type": "integer"
+          },
+          "expect": {
+            "enum": [
+              "grow",
+              "hold",
+              "fall"
+            ],
+            "title": "Expect",
+            "type": "string"
+          },
+          "game_id": {
+            "title": "Game Id",
+            "type": "integer"
+          },
+          "game_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Game Name"
+          },
+          "horizon_days": {
+            "title": "Horizon Days",
+            "type": "integer"
+          },
+          "lesson": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Lesson"
+          },
+          "made_at": {
+            "title": "Made At",
+            "type": "integer"
+          },
+          "method_call": {
+            "anyOf": [
+              {
+                "enum": [
+                  "grow",
+                  "hold",
+                  "fall"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Method Call"
+          },
+          "method_categories": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Method Categories",
+            "type": "array"
+          },
+          "method_momentum": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Method Momentum"
+          },
+          "outcome_players": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Outcome Players"
+          },
+          "outcome_ratio": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Outcome Ratio"
+          },
+          "prediction_id": {
+            "title": "Prediction Id",
+            "type": "integer"
+          },
+          "reasoning": {
+            "title": "Reasoning",
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "open",
+              "checked",
+              "unresolvable"
+            ],
+            "title": "Status",
+            "type": "string"
+          }
+        },
+        "required": [
+          "prediction_id",
+          "game_id",
+          "game_name",
+          "made_at",
+          "horizon_days",
+          "baseline_day",
+          "due_day",
+          "expect",
+          "reasoning",
+          "baseline_players",
+          "status",
+          "checked_at",
+          "outcome_players",
+          "outcome_ratio",
+          "actual",
+          "correct",
+          "lesson",
+          "method_momentum",
+          "method_categories",
+          "method_call"
+        ],
+        "title": "Prediction",
+        "type": "object"
+      },
+      "PredictionRequest": {
+        "properties": {
+          "expect": {
+            "enum": [
+              "grow",
+              "hold",
+              "fall"
+            ],
+            "title": "Expect",
+            "type": "string"
+          },
+          "game_id": {
+            "title": "Game Id",
+            "type": "integer"
+          },
+          "horizon_days": {
+            "title": "Horizon Days",
+            "type": "integer"
+          },
+          "reasoning": {
+            "title": "Reasoning",
+            "type": "string"
+          }
+        },
+        "required": [
+          "game_id",
+          "expect",
+          "horizon_days",
+          "reasoning"
+        ],
+        "title": "PredictionRequest",
+        "type": "object"
+      },
+      "Score": {
+        "properties": {
+          "basis": {
+            "enum": [
+              "hour",
+              "day"
+            ],
+            "title": "Basis",
+            "type": "string"
+          },
+          "components": {
+            "additionalProperties": true,
+            "title": "Components",
+            "type": "object"
+          },
+          "confidence": {
+            "enum": [
+              "high",
+              "medium",
+              "low"
+            ],
+            "title": "Confidence",
+            "type": "string"
+          },
+          "labels": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Labels",
+            "type": "array"
+          },
+          "valid_days": {
+            "title": "Valid Days",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "basis",
+          "valid_days",
+          "confidence",
+          "labels",
+          "components"
+        ],
+        "title": "Score",
+        "type": "object"
+      },
+      "ScoreRun": {
+        "properties": {
+          "anchor_day": {
+            "title": "Anchor Day",
+            "type": "integer"
+          },
+          "computed_at": {
+            "title": "Computed At",
+            "type": "integer"
+          },
+          "games_scored": {
+            "title": "Games Scored",
+            "type": "integer"
+          },
+          "games_tracked": {
+            "title": "Games Tracked",
+            "type": "integer"
+          },
+          "games_with_series": {
+            "title": "Games With Series",
+            "type": "integer"
+          },
+          "index_days": {
+            "title": "Index Days",
+            "type": "integer"
+          },
+          "method_version": {
+            "title": "Method Version",
+            "type": "string"
+          },
+          "score_run_id": {
+            "title": "Score Run Id",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "score_run_id",
+          "method_version",
+          "computed_at",
+          "anchor_day",
+          "games_tracked",
+          "games_with_series",
+          "games_scored",
+          "index_days"
+        ],
+        "title": "ScoreRun",
+        "type": "object"
+      },
+      "Series": {
+        "properties": {
+          "basis": {
+            "enum": [
+              "hour",
+              "day"
+            ],
+            "title": "Basis",
+            "type": "string"
+          },
+          "end": {
+            "title": "End",
+            "type": "integer"
+          },
+          "game_id": {
+            "title": "Game Id",
+            "type": "integer"
+          },
+          "points": {
+            "items": {
+              "$ref": "#/components/schemas/SeriesPoint"
+            },
+            "title": "Points",
+            "type": "array"
+          },
+          "resolution": {
+            "enum": [
+              "hour",
+              "day"
+            ],
+            "title": "Resolution",
+            "type": "string"
+          },
+          "source": {
+            "title": "Source",
+            "type": "string"
+          },
+          "start": {
+            "title": "Start",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "game_id",
+          "resolution",
+          "basis",
+          "source",
+          "start",
+          "end",
+          "points"
+        ],
+        "title": "Series",
+        "type": "object"
+      },
+      "SeriesPoint": {
+        "properties": {
+          "low": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Low"
+          },
+          "peak": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Peak"
+          },
+          "players": {
+            "title": "Players",
+            "type": "number"
+          },
+          "t": {
+            "title": "T",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "t",
+          "players"
+        ],
+        "title": "SeriesPoint",
+        "type": "object"
+      },
+      "Stats": {
+        "properties": {
+          "all_time_peak": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "All Time Peak"
+          },
+          "all_time_peak_on": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "All Time Peak On"
+          },
+          "as_of": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "As Of"
+          },
+          "favourites": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Favourites"
+          },
+          "likes_percent": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Likes Percent"
+          },
+          "players_now": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Players Now"
+          },
+          "visits": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Visits"
+          }
+        },
+        "required": [
+          "as_of",
+          "players_now",
+          "visits",
+          "favourites",
+          "likes_percent",
+          "all_time_peak",
+          "all_time_peak_on"
+        ],
+        "title": "Stats",
+        "type": "object"
+      },
+      "TagDecisionRequest": {
+        "properties": {
+          "decision": {
+            "anyOf": [
+              {
+                "enum": [
+                  "accepted",
+                  "rejected"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Decision"
+          }
+        },
+        "required": [
+          "decision"
+        ],
+        "title": "TagDecisionRequest",
+        "type": "object"
+      },
+      "TagDemand": {
+        "properties": {
+          "facet": {
+            "title": "Facet",
+            "type": "string"
+          },
+          "facet_title": {
+            "title": "Facet Title",
+            "type": "string"
+          },
+          "games": {
+            "title": "Games",
+            "type": "integer"
+          },
+          "growing_share": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Growing Share"
+          },
+          "growth": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Growth"
+          },
+          "growth_relative": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Growth Relative"
+          },
+          "growth_trusted": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Growth Trusted"
+          },
+          "hhi": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Hhi"
+          },
+          "label": {
+            "title": "Label",
+            "type": "string"
+          },
+          "median_likes": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Median Likes"
+          },
+          "median_update_age_days": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Median Update Age Days"
+          },
+          "new_entrants": {
+            "title": "New Entrants",
+            "type": "integer"
+          },
+          "players": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Players"
+          },
+          "players_share": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Players Share"
+          },
+          "players_trusted": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Players Trusted"
+          },
+          "scored": {
+            "title": "Scored",
+            "type": "integer"
+          },
+          "set_aside_games": {
+            "default": 0,
+            "title": "Set Aside Games",
+            "type": "integer"
+          },
+          "term": {
+            "title": "Term",
+            "type": "string"
+          },
+          "top3_share": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Top3 Share"
+          }
+        },
+        "required": [
+          "term",
+          "label",
+          "facet",
+          "facet_title",
+          "games",
+          "scored",
+          "players",
+          "players_share",
+          "growth",
+          "growth_relative",
+          "growing_share",
+          "new_entrants",
+          "top3_share",
+          "hhi",
+          "median_likes",
+          "median_update_age_days"
+        ],
+        "title": "TagDemand",
+        "type": "object"
+      },
+      "TagDemandPoint": {
+        "properties": {
+          "computed_at": {
+            "title": "Computed At",
+            "type": "integer"
+          },
+          "games": {
+            "title": "Games",
+            "type": "integer"
+          },
+          "growth": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Growth"
+          },
+          "players": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Players"
+          }
+        },
+        "required": [
+          "computed_at",
+          "games",
+          "players",
+          "growth"
+        ],
+        "title": "TagDemandPoint",
+        "type": "object"
+      },
+      "TagDetail": {
+        "properties": {
+          "demand": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/TagDemand"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "description": {
+            "title": "Description",
+            "type": "string"
+          },
+          "facet_title": {
+            "title": "Facet Title",
+            "type": "string"
+          },
+          "games": {
+            "items": {
+              "$ref": "#/components/schemas/GameRow"
+            },
+            "title": "Games",
+            "type": "array"
+          },
+          "history": {
+            "items": {
+              "$ref": "#/components/schemas/TagDemandPoint"
+            },
+            "title": "History",
+            "type": "array"
+          },
+          "label": {
+            "title": "Label",
+            "type": "string"
+          },
+          "min_games": {
+            "title": "Min Games",
+            "type": "integer"
+          },
+          "term": {
+            "title": "Term",
+            "type": "string"
+          }
+        },
+        "required": [
+          "term",
+          "label",
+          "description",
+          "facet_title",
+          "min_games",
+          "demand",
+          "history",
+          "games"
+        ],
+        "title": "TagDetail",
+        "type": "object"
+      },
+      "TagProposal": {
+        "properties": {
+          "confidence": {
+            "enum": [
+              "low",
+              "medium",
+              "high"
+            ],
+            "title": "Confidence",
+            "type": "string"
+          },
+          "game": {
+            "$ref": "#/components/schemas/GameRef"
+          },
+          "label": {
+            "title": "Label",
+            "type": "string"
+          },
+          "reason": {
+            "title": "Reason",
+            "type": "string"
+          },
+          "suggested_at": {
+            "title": "Suggested At",
+            "type": "integer"
+          },
+          "term": {
+            "title": "Term",
+            "type": "string"
+          }
+        },
+        "required": [
+          "game",
+          "term",
+          "label",
+          "confidence",
+          "reason",
+          "suggested_at"
+        ],
+        "title": "TagProposal",
+        "type": "object"
+      },
+      "TagSource": {
+        "properties": {
+          "confidence": {
+            "enum": [
+              "low",
+              "medium",
+              "high"
+            ],
+            "title": "Confidence",
+            "type": "string"
+          },
+          "evidence": {
+            "enum": [
+              "observed",
+              "derived",
+              "inferred",
+              "hypothesis",
+              "opinion"
+            ],
+            "title": "Evidence",
+            "type": "string"
+          },
+          "origin": {
+            "enum": [
+              "vendor",
+              "keyword",
+              "play_note",
+              "ai"
+            ],
+            "title": "Origin",
+            "type": "string"
+          },
+          "reason": {
+            "title": "Reason",
+            "type": "string"
+          }
+        },
+        "required": [
+          "origin",
+          "evidence",
+          "confidence",
+          "reason"
+        ],
+        "title": "TagSource",
+        "type": "object"
+      },
+      "Taxonomy": {
+        "properties": {
+          "facets": {
+            "items": {
+              "$ref": "#/components/schemas/TaxonomyFacet"
+            },
+            "title": "Facets",
+            "type": "array"
+          },
+          "version": {
+            "title": "Version",
+            "type": "string"
+          }
+        },
+        "required": [
+          "version",
+          "facets"
+        ],
+        "title": "Taxonomy",
+        "type": "object"
+      },
+      "TaxonomyFacet": {
+        "properties": {
+          "key": {
+            "title": "Key",
+            "type": "string"
+          },
+          "terms": {
+            "items": {
+              "$ref": "#/components/schemas/TaxonomyTerm"
+            },
+            "title": "Terms",
+            "type": "array"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          }
+        },
+        "required": [
+          "key",
+          "title",
+          "terms"
+        ],
+        "title": "TaxonomyFacet",
+        "type": "object"
+      },
+      "TaxonomyTerm": {
+        "properties": {
+          "description": {
+            "title": "Description",
+            "type": "string"
+          },
+          "facet": {
+            "title": "Facet",
+            "type": "string"
+          },
+          "label": {
+            "title": "Label",
+            "type": "string"
+          },
+          "term": {
+            "title": "Term",
+            "type": "string"
+          }
+        },
+        "required": [
+          "term",
+          "label",
+          "description",
+          "facet"
+        ],
+        "title": "TaxonomyTerm",
+        "type": "object"
+      },
+      "ValidationError": {
+        "properties": {
+          "ctx": {
+            "title": "Context",
+            "type": "object"
+          },
+          "input": {
+            "title": "Input"
+          },
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "title": "Location",
+            "type": "array"
+          },
+          "msg": {
+            "title": "Message",
+            "type": "string"
+          },
+          "type": {
+            "title": "Error Type",
+            "type": "string"
+          }
+        },
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError",
+        "type": "object"
+      },
+      "WatchInfo": {
+        "properties": {
+          "added_at": {
+            "title": "Added At",
+            "type": "integer"
+          },
+          "note": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Note"
+          }
+        },
+        "required": [
+          "added_at",
+          "note"
+        ],
+        "title": "WatchInfo",
+        "type": "object"
+      },
+      "WatchItem": {
+        "properties": {
+          "added_at": {
+            "title": "Added At",
+            "type": "integer"
+          },
+          "note": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Note"
+          },
+          "row": {
+            "$ref": "#/components/schemas/GameRow"
+          }
+        },
+        "required": [
+          "row",
+          "added_at",
+          "note"
+        ],
+        "title": "WatchItem",
+        "type": "object"
+      },
+      "WatchRequest": {
+        "properties": {
+          "note": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Note"
+          }
+        },
+        "title": "WatchRequest",
+        "type": "object"
+      }
+    }
+  },
+  "info": {
+    "description": "Local, private API over the Market Intel database. Times are Unix seconds (UTC).",
+    "title": "Market Intel API",
+    "version": "0.1.0"
+  },
+  "openapi": "3.1.0",
+  "paths": {
+    "/api/categories/{key}": {
+      "get": {
+        "description": "One category's ranked list, each game with its explanation.",
+        "operationId": "get_category_api_categories__key__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "key",
+            "required": true,
+            "schema": {
+              "enum": [
+                "early_signal",
+                "rapid_breakout",
+                "sustained_growth",
+                "small_high_potential",
+                "established",
+                "declining",
+                "resurgence"
+              ],
+              "title": "Key",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "default": 50,
+              "maximum": 200,
+              "minimum": 1,
+              "title": "Limit",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "offset",
+            "required": false,
+            "schema": {
+              "default": 0,
+              "minimum": 0,
+              "title": "Offset",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Category"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Get Category",
+        "tags": [
+          "categories"
+        ]
+      }
+    },
+    "/api/compare": {
+      "get": {
+        "description": "Daily series of several games on one shared time axis.",
+        "operationId": "get_compare_api_compare_get",
+        "parameters": [
+          {
+            "description": "2 to 8 game ids, comma-separated",
+            "in": "query",
+            "name": "ids",
+            "required": true,
+            "schema": {
+              "description": "2 to 8 game ids, comma-separated",
+              "title": "Ids",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "days",
+            "required": false,
+            "schema": {
+              "default": 30,
+              "maximum": 120,
+              "minimum": 7,
+              "title": "Days",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Compare"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Get Compare",
+        "tags": [
+          "games"
+        ]
+      }
+    },
+    "/api/export/categories/{key}.csv": {
+      "get": {
+        "operationId": "export_category_csv_api_export_categories__key__csv_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "key",
+            "required": true,
+            "schema": {
+              "enum": [
+                "early_signal",
+                "rapid_breakout",
+                "sustained_growth",
+                "small_high_potential",
+                "established",
+                "declining",
+                "resurgence"
+              ],
+              "title": "Key",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Export Category Csv",
+        "tags": [
+          "exports"
+        ]
+      }
+    },
+    "/api/export/categories/{key}.md": {
+      "get": {
+        "description": "A Markdown note (with front matter) for a research vault.",
+        "operationId": "export_category_markdown_api_export_categories__key__md_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "key",
+            "required": true,
+            "schema": {
+              "enum": [
+                "early_signal",
+                "rapid_breakout",
+                "sustained_growth",
+                "small_high_potential",
+                "established",
+                "declining",
+                "resurgence"
+              ],
+              "title": "Key",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Export Category Markdown",
+        "tags": [
+          "exports"
+        ]
+      }
+    },
+    "/api/export/games/{game_id}.csv": {
+      "get": {
+        "operationId": "export_game_csv_api_export_games__game_id__csv_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "game_id",
+            "required": true,
+            "schema": {
+              "title": "Game Id",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "resolution",
+            "required": false,
+            "schema": {
+              "default": "day",
+              "enum": [
+                "hour",
+                "day"
+              ],
+              "title": "Resolution",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "days",
+            "required": false,
+            "schema": {
+              "default": 90,
+              "maximum": 400,
+              "minimum": 1,
+              "title": "Days",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Export Game Csv",
+        "tags": [
+          "exports"
+        ]
+      }
+    },
+    "/api/export/ideas/{idea_id}.md": {
+      "get": {
+        "description": "An idea's evidence as a Markdown note: live, or exactly as saved in one report.",
+        "operationId": "export_idea_markdown_api_export_ideas__idea_id__md_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "idea_id",
+            "required": true,
+            "schema": {
+              "title": "Idea Id",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "report_id",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Report Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Export Idea Markdown",
+        "tags": [
+          "exports"
+        ]
+      }
+    },
+    "/api/games": {
+      "get": {
+        "description": "Search by name or id, or browse every tracked game with its latest scores.",
+        "operationId": "list_games_api_games_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "q",
+            "required": false,
+            "schema": {
+              "default": "",
+              "maxLength": 100,
+              "title": "Q",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "sort",
+            "required": false,
+            "schema": {
+              "default": "players",
+              "enum": [
+                "players",
+                "growth",
+                "trend",
+                "momentum",
+                "name"
+              ],
+              "title": "Sort",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "order",
+            "required": false,
+            "schema": {
+              "default": "desc",
+              "enum": [
+                "asc",
+                "desc"
+              ],
+              "title": "Order",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "default": 50,
+              "maximum": 200,
+              "minimum": 1,
+              "title": "Limit",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "offset",
+            "required": false,
+            "schema": {
+              "default": 0,
+              "minimum": 0,
+              "title": "Offset",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GamesPage"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "List Games",
+        "tags": [
+          "games"
+        ]
+      }
+    },
+    "/api/games/{game_id}": {
+      "get": {
+        "operationId": "get_game_api_games__game_id__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "game_id",
+            "required": true,
+            "schema": {
+              "title": "Game Id",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GameDetail"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Get Game",
+        "tags": [
+          "games"
+        ]
+      }
+    },
+    "/api/games/{game_id}/count-mark": {
+      "put": {
+        "description": "Say whether you trust a game's player count, or withdraw that (``null``).\n\n``distrust`` leaves the game out of the trusted tag totals; ``trust`` keeps it in even\nif the method flags its count as unusual. Totals follow at the next scoring run.",
+        "operationId": "put_count_mark_api_games__game_id__count_mark_put",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "game_id",
+            "required": true,
+            "schema": {
+              "title": "Game Id",
+              "type": "integer"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CountMarkRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Put Count Mark",
+        "tags": [
+          "games"
+        ]
+      }
+    },
+    "/api/games/{game_id}/notes": {
+      "post": {
+        "operationId": "post_note_api_games__game_id__notes_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "game_id",
+            "required": true,
+            "schema": {
+              "title": "Game Id",
+              "type": "integer"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PlayNoteRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Created"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Post Note",
+        "tags": [
+          "notes"
+        ]
+      }
+    },
+    "/api/games/{game_id}/series": {
+      "get": {
+        "description": "A game's player counts. Missing buckets are absent, never zero.",
+        "operationId": "get_series_api_games__game_id__series_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "game_id",
+            "required": true,
+            "schema": {
+              "title": "Game Id",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "resolution",
+            "required": false,
+            "schema": {
+              "default": "day",
+              "enum": [
+                "hour",
+                "day"
+              ],
+              "title": "Resolution",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "days",
+            "required": false,
+            "schema": {
+              "default": 30,
+              "maximum": 400,
+              "minimum": 1,
+              "title": "Days",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Series"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Get Series",
+        "tags": [
+          "games"
+        ]
+      }
+    },
+    "/api/games/{game_id}/tags/{term}": {
+      "put": {
+        "description": "Accept or reject a term for a game, or withdraw the verdict (``null``).",
+        "operationId": "put_tag_decision_api_games__game_id__tags__term__put",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "game_id",
+            "required": true,
+            "schema": {
+              "title": "Game Id",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "path",
+            "name": "term",
+            "required": true,
+            "schema": {
+              "title": "Term",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TagDecisionRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Put Tag Decision",
+        "tags": [
+          "tags"
+        ]
+      }
+    },
+    "/api/health": {
+      "get": {
+        "description": "The same report as `mi health`: jobs, request budget, coverage, backups.",
+        "operationId": "get_health_api_health_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Health"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Get Health",
+        "tags": [
+          "health"
+        ]
+      }
+    },
+    "/api/ideas": {
+      "get": {
+        "description": "Every idea with its current status, most recently changed first.",
+        "operationId": "get_ideas_api_ideas_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/Idea"
+                  },
+                  "title": "Response Get Ideas Api Ideas Get",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Get Ideas",
+        "tags": [
+          "ideas"
+        ]
+      },
+      "post": {
+        "operationId": "post_idea_api_ideas_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/IdeaRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Created"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Post Idea",
+        "tags": [
+          "ideas"
+        ]
+      }
+    },
+    "/api/ideas/{idea_id}": {
+      "delete": {
+        "operationId": "delete_idea_api_ideas__idea_id__delete",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "idea_id",
+            "required": true,
+            "schema": {
+              "title": "Idea Id",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Delete Idea",
+        "tags": [
+          "ideas"
+        ]
+      },
+      "get": {
+        "description": "One idea, the evidence the database holds for it right now, and its saved reports.",
+        "operationId": "get_idea_api_ideas__idea_id__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "idea_id",
+            "required": true,
+            "schema": {
+              "title": "Idea Id",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/IdeaDetail"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Get Idea",
+        "tags": [
+          "ideas"
+        ]
+      },
+      "put": {
+        "description": "Replace an idea's text and tags. Saved reports keep the wording they were made with.",
+        "operationId": "put_idea_api_ideas__idea_id__put",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "idea_id",
+            "required": true,
+            "schema": {
+              "title": "Idea Id",
+              "type": "integer"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/IdeaRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Put Idea",
+        "tags": [
+          "ideas"
+        ]
+      }
+    },
+    "/api/ideas/{idea_id}/references/{game_id}": {
+      "delete": {
+        "operationId": "delete_idea_reference_api_ideas__idea_id__references__game_id__delete",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "idea_id",
+            "required": true,
+            "schema": {
+              "title": "Idea Id",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "path",
+            "name": "game_id",
+            "required": true,
+            "schema": {
+              "title": "Game Id",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Delete Idea Reference",
+        "tags": [
+          "ideas"
+        ]
+      },
+      "put": {
+        "description": "Name a game as a reference for the idea (\"like this one\"), or change the note on it.",
+        "operationId": "put_idea_reference_api_ideas__idea_id__references__game_id__put",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "idea_id",
+            "required": true,
+            "schema": {
+              "title": "Idea Id",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "path",
+            "name": "game_id",
+            "required": true,
+            "schema": {
+              "title": "Game Id",
+              "type": "integer"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/IdeaReferenceRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Put Idea Reference",
+        "tags": [
+          "ideas"
+        ]
+      }
+    },
+    "/api/ideas/{idea_id}/reports": {
+      "post": {
+        "description": "Save the evidence as it stands now, with or without a verdict.\n\nA verdict is stored together with the evidence it was given on and stamped with the\nserver's clock. It cannot be backdated and is never edited afterwards.",
+        "operationId": "post_idea_report_api_ideas__idea_id__reports_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "idea_id",
+            "required": true,
+            "schema": {
+              "title": "Idea Id",
+              "type": "integer"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/IdeaReportRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Created"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Post Idea Report",
+        "tags": [
+          "ideas"
+        ]
+      }
+    },
+    "/api/journal": {
+      "get": {
+        "description": "Every prediction with its outcome, and the hit rates so far.",
+        "operationId": "get_journal_api_journal_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Journal"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Get Journal",
+        "tags": [
+          "journal"
+        ]
+      },
+      "post": {
+        "description": "Record a prediction. It is stamped with the server's clock and cannot be backdated.",
+        "operationId": "post_prediction_api_journal_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PredictionRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Created"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Post Prediction",
+        "tags": [
+          "journal"
+        ]
+      }
+    },
+    "/api/journal/{prediction_id}/lesson": {
+      "put": {
+        "operationId": "put_lesson_api_journal__prediction_id__lesson_put",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "prediction_id",
+            "required": true,
+            "schema": {
+              "title": "Prediction Id",
+              "type": "integer"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LessonRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Put Lesson",
+        "tags": [
+          "journal"
+        ]
+      }
+    },
+    "/api/market-index": {
+      "get": {
+        "operationId": "get_market_index_api_market_index_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/IndexPoint"
+                  },
+                  "title": "Response Get Market Index Api Market Index Get",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Get Market Index",
+        "tags": [
+          "overview"
+        ]
+      }
+    },
+    "/api/meta": {
+      "get": {
+        "description": "What this database is (demo or live), how fresh it is, and the latest score run.",
+        "operationId": "get_meta_api_meta_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Meta"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Get Meta",
+        "tags": [
+          "overview"
+        ]
+      }
+    },
+    "/api/notes/{session_id}": {
+      "delete": {
+        "operationId": "delete_note_api_notes__session_id__delete",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "session_id",
+            "required": true,
+            "schema": {
+              "title": "Session Id",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Delete Note",
+        "tags": [
+          "notes"
+        ]
+      }
+    },
+    "/api/overview": {
+      "get": {
+        "description": "The top five of every category, plus the market index.",
+        "operationId": "get_overview_api_overview_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Overview"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Get Overview",
+        "tags": [
+          "overview"
+        ]
+      }
+    },
+    "/api/tag-proposals": {
+      "get": {
+        "description": "AI suggestions waiting for the owner's yes or no.",
+        "operationId": "get_tag_proposals_api_tag_proposals_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/TagProposal"
+                  },
+                  "title": "Response Get Tag Proposals Api Tag Proposals Get",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Get Tag Proposals",
+        "tags": [
+          "tags"
+        ]
+      }
+    },
+    "/api/tags": {
+      "get": {
+        "description": "Demand per tag from the latest score run. Tags with too few games are left out.",
+        "operationId": "get_tags_api_tags_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/TagDemand"
+                  },
+                  "title": "Response Get Tags Api Tags Get",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Get Tags",
+        "tags": [
+          "tags"
+        ]
+      }
+    },
+    "/api/tags/{term}": {
+      "get": {
+        "operationId": "get_tag_api_tags__term__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "term",
+            "required": true,
+            "schema": {
+              "title": "Term",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TagDetail"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Get Tag",
+        "tags": [
+          "tags"
+        ]
+      }
+    },
+    "/api/taxonomy": {
+      "get": {
+        "description": "The vocabulary: facets and their terms.",
+        "operationId": "get_taxonomy_api_taxonomy_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Taxonomy"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Get Taxonomy",
+        "tags": [
+          "tags"
+        ]
+      }
+    },
+    "/api/watchlist": {
+      "get": {
+        "operationId": "get_watchlist_api_watchlist_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/WatchItem"
+                  },
+                  "title": "Response Get Watchlist Api Watchlist Get",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Get Watchlist",
+        "tags": [
+          "watchlist"
+        ]
+      }
+    },
+    "/api/watchlist/{game_id}": {
+      "delete": {
+        "operationId": "delete_watch_api_watchlist__game_id__delete",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "game_id",
+            "required": true,
+            "schema": {
+              "title": "Game Id",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Delete Watch",
+        "tags": [
+          "watchlist"
+        ]
+      },
+      "put": {
+        "description": "Watch a game (or change its note). Watched games are followed hourly.",
+        "operationId": "put_watch_api_watchlist__game_id__put",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "game_id",
+            "required": true,
+            "schema": {
+              "title": "Game Id",
+              "type": "integer"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/WatchRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Put Watch",
+        "tags": [
+          "watchlist"
+        ]
+      }
+    }
+  }
+}

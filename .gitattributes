@@ -1,0 +1,4 @@
+# Store text with LF in the repository on every machine, so diffs and checksums stay stable.
+* text=auto eol=lf
+# PowerShell scripts are edited and run on Windows.
+*.ps1 text eol=crlf

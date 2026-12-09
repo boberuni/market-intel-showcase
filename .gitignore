@@ -1,0 +1,37 @@
+# Secrets: never commit
+.env
+*.key
+
+# Local data (databases live in %LOCALAPPDATA%\MarketIntel by default; these catch strays)
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+backups/
+packs/
+data/
+private/
+
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+coverage.xml
+htmlcov/
+dist/
+build/
+*.egg-info/
+
+# Editors / OS
+.vscode/
+.idea/
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# Markdown notes written by `mi idea export` (the owner's private research)
+exports/
