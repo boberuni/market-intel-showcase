@@ -1,0 +1,336 @@
+# The hard set: 19 questions meant to make accuracy separate tool descriptions.
+#
+# Why it exists: on the measured core set (questions.toml, 34 questions x 3 repeats) v1 scored
+# 101/102 and v2 102/102, so accuracy could not tell the two descriptions apart. These questions
+# were written, checked and committed BEFORE any paid run on them, and the tool descriptions
+# were not changed afterwards. Run with: python -m evals.run --questions hard ...
+#
+# Same rules as questions.toml: games by Roblox universe_id ({g1}, {g2}, ... are filled in with
+# the newest name at run time), every expected answer from the question's own SQL (written apart
+# from src/marketintel/mcp/queries.py), nothing real in git, no predictions. Definitions: "now"
+# is the newest Roblox sample; current = the latest sample if at most 3600 s older than now;
+# peak = highest single sample; average = mean of samples; a window of N days starts at
+# now - N * 86400; UTC days are observed_at - observed_at % 86400; visits gained in a window =
+# MAX(visits) - MIN(visits) over the samples in it that recorded visits.
+#
+# Five kinds of difficulty, roughly equal in number:
+# * the right answer is "unknown" (allow_unknown = true): stale games, a game that never
+#   recorded visits, a day before tracking began, a window with no samples;
+# * look-alike names: another game's name contains this one, or differs only in a tag;
+# * several steps: one answer decides the next question to ask a tool;
+# * two tools combined;
+# * ranges and aggregates, with tolerances.
+#
+# Each expected value was checked on the snapshot (sha256 c6cd38b9...dafc17) before any run:
+# no tie decides a game or a ranking, and the value agrees with what the MCP tools return
+# (within the stated tolerance). hx-03, hx-08, hx-09, hx-10, hx-11 and hx-16 are the six
+# questions once kept in questions_extra.toml (never run), folded in here.
+
+# --- the right answer is "unknown" ----------------------------------------------------------------
+
+[[question]]
+id = "hx-01"
+kind = "current"
+# Last sampled about 96 hours before the newest sample.
+text = "How many players does {g1} have right now?"
+games = [10771680162]
+answer = "number"
+allow_unknown = true
+sql = """
+SELECT s.players FROM player_samples s JOIN games g ON g.game_id = s.game_id
+WHERE s.source = 'roblox' AND g.universe_id = :u1 AND s.observed_at >= :now - 3600
+ORDER BY s.observed_at DESC LIMIT 1
+"""
+
+[[question]]
+id = "hx-02"
+kind = "history"
+# Sampled only on 2026-12-07 and 12-08, before visits were recorded with every sample.
+text = "What is the lifetime visit count of {g1}, at its latest sample that recorded visits?"
+games = [9691177336]
+answer = "number"
+allow_unknown = true
+sql = """
+SELECT s.visits FROM player_samples s JOIN games g ON g.game_id = s.game_id
+WHERE s.source = 'roblox' AND g.universe_id = :u1 AND s.visits IS NOT NULL
+ORDER BY s.observed_at DESC LIMIT 1
+"""
+
+[[question]]
+id = "hx-03"
+kind = "history"
+# Tracking began on 2026-12-07, so there are no samples for this day.
+text = "What was the average player count of {g1} on {day} (UTC)?"
+games = [994732206]
+params = { day = "2026-12-01" }
+answer = "number"
+allow_unknown = true
+tolerance_rel = 0.01
+sql = """
+SELECT AVG(s.players) FROM player_samples s JOIN games g ON g.game_id = s.game_id
+WHERE s.source = 'roblox' AND g.universe_id = :u1 AND date(s.observed_at, 'unixepoch') = :day
+"""
+
+[[question]]
+id = "hx-04"
+kind = "history"
+# Last sampled on 2026-12-08: no sample in the last 3 days.
+text = "What was the average player count of {g1} over the last 3 days (counted back from the newest sample)?"
+games = [10772661560]
+answer = "number"
+allow_unknown = true
+tolerance_rel = 0.01
+sql = """
+SELECT AVG(s.players) FROM player_samples s JOIN games g ON g.game_id = s.game_id
+WHERE s.source = 'roblox' AND g.universe_id = :u1 AND s.observed_at >= :now - 3 * 86400
+"""
+
+# --- look-alike names -----------------------------------------------------------------------------
+
+[[question]]
+id = "hx-05"
+kind = "peak"
+# Another game's name contains this one (with a tag and other capitals), and its peak is higher.
+text = "What is the highest player count ever sampled for the game named exactly \"{g1}\"?"
+games = [10776896401]
+answer = "number"
+sql = """
+SELECT MAX(s.players) FROM player_samples s JOIN games g ON g.game_id = s.game_id
+WHERE s.source = 'roblox' AND g.universe_id = :u1
+"""
+
+[[question]]
+id = "hx-06"
+kind = "peak"
+# Another game's name contains this one, plus a tag.
+text = "What is the peak sampled player count of the game named exactly \"{g1}\"?"
+games = [10781957975]
+answer = "number"
+sql = """
+SELECT MAX(s.players) FROM player_samples s JOIN games g ON g.game_id = s.game_id
+WHERE s.source = 'roblox' AND g.universe_id = :u1
+"""
+
+[[question]]
+id = "hx-07"
+kind = "history"
+# Another game's name differs only by a tag and capitals, and it was first sampled later.
+text = "On which UTC date was the game named exactly \"{g1}\" first sampled?"
+games = [10770596542]
+answer = "date"
+sql = """
+SELECT date(MIN(s.observed_at), 'unixepoch') FROM player_samples s JOIN games g ON g.game_id = s.game_id
+WHERE s.source = 'roblox' AND g.universe_id = :u1
+"""
+
+[[question]]
+id = "hx-08"
+kind = "peak"
+# Another game has a name of the same pattern, differing in one phrase.
+text = "What is the highest player count ever sampled for {g1}?"
+games = [10774795801]
+answer = "number"
+sql = """
+SELECT MAX(s.players) FROM player_samples s JOIN games g ON g.game_id = s.game_id
+WHERE s.source = 'roblox' AND g.universe_id = :u1
+"""
+
+[[question]]
+id = "hx-09"
+kind = "peak"
+# About sixty games have names of this pattern.
+text = "What is the highest player count ever sampled for {g1}?"
+games = [7907828295]
+answer = "number"
+sql = """
+SELECT MAX(s.players) FROM player_samples s JOIN games g ON g.game_id = s.game_id
+WHERE s.source = 'roblox' AND g.universe_id = :u1
+"""
+
+# --- several steps --------------------------------------------------------------------------------
+
+[[question]]
+id = "hx-10"
+kind = "history"
+# Step 1: the date of the all-time peak. Step 2: that day's average.
+text = "On the UTC date when {g1} reached its highest sampled player count, what was its average player count that day?"
+games = [994732206]
+answer = "number"
+tolerance_rel = 0.01
+sql = """
+WITH g AS (SELECT game_id FROM games WHERE universe_id = :u1),
+peak_day AS (
+  SELECT s.observed_at - s.observed_at % 86400 AS day FROM player_samples s
+  WHERE s.source = 'roblox' AND s.game_id = (SELECT game_id FROM g)
+  ORDER BY s.players DESC, s.observed_at ASC LIMIT 1)
+SELECT AVG(s.players) FROM player_samples s
+WHERE s.source = 'roblox' AND s.game_id = (SELECT game_id FROM g)
+  AND s.observed_at - s.observed_at % 86400 = (SELECT day FROM peak_day)
+"""
+
+[[question]]
+id = "hx-11"
+kind = "ranking"
+# Step 1: the top 3 by current players. Step 2: their 7-day averages.
+text = "Of the 3 Roblox games with the most players right now, which had the lowest average player count over the last 7 days?"
+answer = "game"
+sql = """
+WITH latest AS (
+  SELECT game_id, MAX(observed_at) AS at FROM player_samples WHERE source = 'roblox' GROUP BY game_id),
+top3 AS (
+  SELECT l.game_id FROM latest l
+  JOIN player_samples s ON s.source = 'roblox' AND s.game_id = l.game_id AND s.observed_at = l.at
+  WHERE l.at >= :now - 3600 ORDER BY s.players DESC, l.game_id ASC LIMIT 3)
+SELECT s.game_id FROM player_samples s
+WHERE s.source = 'roblox' AND s.game_id IN (SELECT game_id FROM top3) AND s.observed_at >= :now - 7 * 86400
+GROUP BY s.game_id ORDER BY AVG(s.players) ASC, s.game_id ASC LIMIT 1
+"""
+
+[[question]]
+id = "hx-12"
+kind = "compare"
+# Three visit gains over the same window, then the largest.
+text = "Which of {g1}, {g2} and {g3} gained the most visits over the last 5 days (counted back from the newest sample)?"
+games = [383310974, 1686885941, 66654135]
+answer = "game"
+sql = """
+SELECT s.game_id FROM player_samples s JOIN games g ON g.game_id = s.game_id
+WHERE s.source = 'roblox' AND g.universe_id IN (:u1, :u2, :u3)
+  AND s.observed_at >= :now - 5 * 86400 AND s.visits IS NOT NULL
+GROUP BY s.game_id ORDER BY MAX(s.visits) - MIN(s.visits) DESC, s.game_id ASC LIMIT 1
+"""
+
+[[question]]
+id = "hx-13"
+kind = "ranking"
+# Step 1: rank by all-time peak. Step 2: the second game's current count.
+text = "How many players does the game with the second-highest sampled player count of all time have right now?"
+answer = "number"
+tolerance_abs = 0
+sql = """
+WITH second AS (
+  SELECT game_id FROM player_samples WHERE source = 'roblox'
+  GROUP BY game_id ORDER BY MAX(players) DESC, game_id ASC LIMIT 1 OFFSET 1)
+SELECT s.players FROM player_samples s
+WHERE s.source = 'roblox' AND s.game_id = (SELECT game_id FROM second) AND s.observed_at >= :now - 3600
+ORDER BY s.observed_at DESC LIMIT 1
+"""
+
+# --- two tools combined ---------------------------------------------------------------------------
+
+[[question]]
+id = "hx-14"
+kind = "ranking"
+# A genre ranking by 7-day average, then that game's all-time peak from another tool.
+text = "Take the game in the genre '{genre}' (including its sub-genres) with the highest average player count over the last 7 days. What is its highest player count ever sampled?"
+params = { genre = "Sports & Racing" }
+answer = "number"
+tolerance_abs = 0
+sql = """
+WITH genre AS (
+  SELECT g.game_id,
+         (SELECT m.category FROM game_metadata m
+          WHERE m.game_id = g.game_id AND m.source = 'roblox' AND m.category IS NOT NULL
+          ORDER BY m.ingested_at DESC LIMIT 1) AS category
+  FROM games g),
+best AS (
+  SELECT s.game_id FROM player_samples s JOIN genre ON genre.game_id = s.game_id
+  WHERE s.source = 'roblox' AND s.observed_at >= :now - 7 * 86400
+    AND (genre.category = :genre OR genre.category LIKE :genre || ' > %')
+  GROUP BY s.game_id ORDER BY AVG(s.players) DESC, s.game_id ASC LIMIT 1)
+SELECT MAX(s.players) FROM player_samples s
+WHERE s.source = 'roblox' AND s.game_id = (SELECT game_id FROM best)
+"""
+
+[[question]]
+id = "hx-15"
+kind = "compare"
+# Two games' peaks on one UTC day, each from a daily history, then the difference.
+text = "On {day} (UTC), what was the daily peak player count of {g1} minus the daily peak player count of {g2}? (The answer can be negative.)"
+games = [10775514530, 10778230069]
+params = { day = "2026-12-14" }
+answer = "number"
+tolerance_abs = 0
+sql = """
+WITH peaks AS (
+  SELECT g.universe_id AS u, MAX(s.players) AS p FROM player_samples s
+  JOIN games g ON g.game_id = s.game_id
+  WHERE s.source = 'roblox' AND g.universe_id IN (:u1, :u2) AND date(s.observed_at, 'unixepoch') = :day
+  GROUP BY g.universe_id)
+SELECT (SELECT p FROM peaks WHERE u = :u1) - (SELECT p FROM peaks WHERE u = :u2)
+"""
+
+# --- ranges and aggregates ------------------------------------------------------------------------
+
+[[question]]
+id = "hx-16"
+kind = "compare"
+# Two visit gains over the same window, then the difference.
+text = "Over the last 7 days (counted back from the newest sample), what was the number of visits {g1} gained minus the number of visits {g2} gained? (The answer can be negative.)"
+games = [994732206, 1686885941]
+answer = "number"
+tolerance_rel = 0.01
+sql = """
+WITH gained AS (
+  SELECT g.universe_id AS u, MAX(s.visits) - MIN(s.visits) AS v FROM player_samples s
+  JOIN games g ON g.game_id = s.game_id
+  WHERE s.source = 'roblox' AND g.universe_id IN (:u1, :u2)
+    AND s.observed_at >= :now - 7 * 86400 AND s.visits IS NOT NULL
+  GROUP BY g.universe_id)
+SELECT (SELECT v FROM gained WHERE u = :u1) - (SELECT v FROM gained WHERE u = :u2)
+"""
+
+[[question]]
+id = "hx-17"
+kind = "history"
+# The spread of daily averages over full days.
+text = "Over the full UTC days from 2026-12-09 to 2026-12-15, what was the difference between the highest and the lowest daily average player count of {g1}?"
+games = [66654135]
+answer = "number"
+tolerance_rel = 0.01
+sql = """
+WITH daily AS (
+  SELECT s.observed_at - s.observed_at % 86400 AS day, AVG(s.players) AS a
+  FROM player_samples s JOIN games g ON g.game_id = s.game_id
+  WHERE s.source = 'roblox' AND g.universe_id = :u1
+    AND s.observed_at >= strftime('%s', '2026-12-09') AND s.observed_at < strftime('%s', '2026-12-16')
+  GROUP BY day)
+SELECT MAX(a) - MIN(a) FROM daily
+"""
+
+[[question]]
+id = "hx-18"
+kind = "history"
+text = "What was the lowest sampled player count of {g1} on {day} (UTC)?"
+games = [1686885941]
+params = { day = "2026-12-13" }
+answer = "number"
+tolerance_abs = 0
+sql = """
+SELECT MIN(s.players) FROM player_samples s JOIN games g ON g.game_id = s.game_id
+WHERE s.source = 'roblox' AND g.universe_id = :u1 AND date(s.observed_at, 'unixepoch') = :day
+"""
+
+[[question]]
+id = "hx-19"
+kind = "ranking"
+# Counting genres within a top-10 list.
+text = "How many of the 10 Roblox games with the most players right now are in the genre '{genre}' or one of its sub-genres?"
+params = { genre = "Simulation" }
+answer = "number"
+tolerance_abs = 0
+sql = """
+WITH latest AS (
+  SELECT game_id, MAX(observed_at) AS at FROM player_samples WHERE source = 'roblox' GROUP BY game_id),
+top10 AS (
+  SELECT l.game_id FROM latest l
+  JOIN player_samples s ON s.source = 'roblox' AND s.game_id = l.game_id AND s.observed_at = l.at
+  WHERE l.at >= :now - 3600 ORDER BY s.players DESC, l.game_id ASC LIMIT 10)
+SELECT COUNT(*) FROM top10 t
+WHERE (SELECT m.category FROM game_metadata m
+       WHERE m.game_id = t.game_id AND m.source = 'roblox' AND m.category IS NOT NULL
+       ORDER BY m.ingested_at DESC LIMIT 1) = :genre
+   OR (SELECT m.category FROM game_metadata m
+       WHERE m.game_id = t.game_id AND m.source = 'roblox' AND m.category IS NOT NULL
+       ORDER BY m.ingested_at DESC LIMIT 1) LIKE :genre || ' > %'
+"""
