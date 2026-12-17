@@ -10,10 +10,13 @@ database, scores which games and gameplay types are growing, and shows the resul
 React dashboard where every number says how far it can be trusted. Its aim is to spot small
 games that are starting to grow and kinds of game that players want more of, early enough to act on.
 
-This repository is a **showcase version**. It runs entirely on a built-in synthetic market of
-600 fictional games ("Lava Llama Tycoon" and friends) and a fake data provider, so you can run
-the whole pipeline with no network access and no API key. The full project is private; I am
-happy to walk through the code on request.
+This repository is a **showcase version**: a curated public mirror of a private repository
+(78 commits there since 2026-12-03), not its full history. It runs entirely on a built-in
+synthetic market of 600 fictional games ("Lava Llama Tycoon" and friends) and a fake data
+provider, so you can run the whole pipeline with no network access and no API key. The full
+project is private; I am happy to walk through the code on request. It also holds the
+[MCP server and agent eval](#mcp-server-and-agent-eval) from the private tool, with their
+measured results.
 
 ![Overview page of the dashboard, on synthetic demo data](docs/screenshots/overview.png)
 
@@ -23,7 +26,7 @@ happy to walk through the code on request.
 |---|---|
 | **Backend** | Python 3.13, SQLite (WAL, STRICT tables), FastAPI, pydantic, httpx |
 | **Frontend** | React 19, TypeScript, Vite, Tailwind, Apache ECharts; designed in Figma first |
-| **Quality** | 230 Python tests (94 % coverage), 58 dashboard tests, ruff, mypy `--strict`, oxlint, gitleaks |
+| **Quality** | 337 Python tests (94 % coverage), 58 dashboard tests, ruff, mypy `--strict`, oxlint, gitleaks |
 | **CI** | GitHub Actions: lint, formatting, types, tests with a coverage floor, dashboard build, secret scan |
 | **Size** | about 12,000 lines of Python and 5,500 of TypeScript, plus about 3,000 lines of design docs |
 
@@ -38,6 +41,68 @@ All screenshots show the synthetic demo data; every game in them is fictional.
 | Demand per gameplay tag |
 |---|
 | ![Tag demand page](docs/screenshots/tags.png) |
+
+## MCP server and agent eval
+
+- **The MCP server** (`src/marketintel/mcp/`, official Python SDK) gives an AI application four
+  read-only tools: `search_games`, `game_history`, `top_games` and `compare_games`. Every call
+  opens the database read-only (`mode=ro`, `PRAGMA query_only`), retries a locked file a few
+  times, validates every argument, never returns a creator name, and reads only the tool's own
+  samples, never a vendor's.
+- **The agent eval** (`evals/`, outside the product package) asks Claude 53 questions with known
+  answers, through those tools only, about one frozen copy of the database. Each expected
+  answer comes from its own SQL, written apart from the server's queries, so a server bug
+  cannot write its own answer key. It runs once with one-line tool descriptions (v1) and once
+  with descriptions that spell out the definitions (v2); nothing else changes. Reports give
+  accuracy, tool calls, time, tokens and cost, and label every failure. See
+  [evals/README.md](evals/README.md).
+- **The data** behind the results: player-count samples of public Roblox games collected by the
+  private tool (data as of 2026-12-16 23:23 UTC). That database is not published. The questions
+  name games by Roblox universe id, and the public reports name questions by id only.
+- **Running it here:** the server reads the private tool's per-sample table, which the
+  synthetic demo database does not have, so there is nothing in this repository to point it
+  at. The tests build a small fictional database and run the server, the harness and the
+  grader against it with a scripted fake model (`py -m uv run pytest`, no key, no network).
+
+**Results.** Two models × two description sets, 53 questions × 3 repeats each, one snapshot
+(Claude Haiku 5.5 at effort medium; Claude Haiku 4.5 with no effort setting and thinking left
+off). Compare v1 with v2 within one model only: the models also differ in thinking and price.
+
+| Model | Descriptions | Core set (34 × 3) | Hard set (19 × 3) | Both (53 × 3) | Top failures |
+|---|---|---|---|---|---|
+| Haiku 5.5 | v1 | 101 / 102 (99.0%) | 50 / 57 (87.7%) | 151 / 159 (95.0%) | `should_be_unknown` 3, `answered_unknown` 3, `wrong_game` 2 |
+| Haiku 5.5 | v2 | 102 / 102 (100%) | 54 / 57 (94.7%) | 156 / 159 (98.1%) | `should_be_unknown` 2, `tool_error` 1 |
+| Haiku 4.5 | v1 | 99 / 102 (97.1%) | 50 / 57 (87.7%) | 149 / 159 (93.7%) | `wrong_value` 6, `wrong_game` 3, `should_be_unknown` 1 |
+| Haiku 4.5 | v2 | 102 / 102 (100%) | 55 / 57 (96.5%) | 157 / 159 (98.7%) | `should_be_unknown` 1, `answered_unknown` 1 |
+
+| Model | Descriptions | Tool calls / question | Seconds / question | Output tokens | Input tokens | Cost |
+|---|---|---|---|---|---|---|
+| Haiku 5.5 | v1 | 2.17 | 3.09 | 65,063 | 932,892 | $0.1258 |
+| Haiku 5.5 | v2 | 2.03 | 2.46 | 45,201 | 1,035,308 | $0.1261 |
+| Haiku 4.5 | v1 | 2.35 | 3.42 | 48,588 | 923,099 | $1.1660 |
+| Haiku 4.5 | v2 | 2.23 | 3.12 | 42,936 | 1,018,599 | $1.2333 |
+
+- **v2 was more accurate on both models, by small margins:** 5 answers in 159 on Haiku 5.5
+  and 8 on Haiku 4.5. The gaps come from a handful of questions (3 on 5.5, 4 on 4.5, besides
+  `hx-04` below), mostly ones v2's descriptions spell out: which tool reports visits gained in
+  a window, what each ranking metric and `days` window mean. Three repeats of 53 questions on
+  one snapshot cannot say how far this generalises.
+- **The core set alone was too easy** to tell the versions apart on Haiku 5.5 (101 vs 102 of
+  102); that is why the hard set was written, and it was committed before it was run. The
+  descriptions were not changed after any run.
+- **The trade-off is input tokens.** v2's longer descriptions go out with every request:
+  about 11% more input tokens on Haiku 5.5 and 10% more on Haiku 4.5, against 31% and 12%
+  fewer output tokens and answers 21% and 9% faster. On Haiku 5.5 the cost came out about the
+  same ($0.1258 vs $0.1261); on Haiku 4.5, which bills input at 10 times the rate, v2 cost
+  about 6% more.
+- **One question is faulty for every run:** `hx-04` expects "unknown", but its wording ("counted
+  back from the newest sample") can fairly be read as the game's own newest sample. It was left
+  as committed.
+- Every run and what failed, read from the private transcripts (not published, they name real
+  games), is in [evals/reports/](evals/reports/): the
+  [core runs](evals/reports/2026-12-17-build-b/README.md), the
+  [hard set](evals/reports/2026-12-17-hard/README.md) and
+  [Haiku 4.5](evals/reports/2026-12-17-haiku-4-5/README.md). Total API spend: about $2.80.
 
 ## Architecture
 
