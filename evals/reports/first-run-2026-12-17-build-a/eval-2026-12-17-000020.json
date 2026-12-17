@@ -1,0 +1,973 @@
+{
+  "meta": {
+    "model": "claude-haiku-5-5",
+    "questions": 25,
+    "snapshot_as_of": "2026-12-16 23:23:48",
+    "versions": [
+      "v1",
+      "v2"
+    ],
+    "created_at": "2026-12-17 00:00:20 UTC",
+    "note": "First real run. Made with build A's code and A's 25 questions (not the questions in evals/questions.toml), on console-build/snapshot.db, before build B was merged. Expected values and answers removed: they name real games."
+  },
+  "summary": {
+    "v1": {
+      "questions": 25,
+      "correct": 25,
+      "accuracy": 1.0,
+      "tool_calls_mean": 1.52,
+      "tool_calls_total": 38,
+      "seconds_mean": 2.36336,
+      "seconds_total": 59.084,
+      "input_tokens": 101773,
+      "output_tokens": 6663,
+      "cost_usd": 0.0135088
+    },
+    "v2": {
+      "questions": 25,
+      "correct": 25,
+      "accuracy": 1.0,
+      "tool_calls_mean": 1.6,
+      "tool_calls_total": 40,
+      "seconds_mean": 2.12924,
+      "seconds_total": 53.231,
+      "input_tokens": 119665,
+      "output_tokens": 5445,
+      "cost_usd": 0.014689
+    }
+  },
+  "failure_causes": {
+    "v1": [],
+    "v2": []
+  },
+  "results": [
+    {
+      "question_id": "q01",
+      "version": "v1",
+      "correct": true,
+      "tool_calls": 1,
+      "tool_errors": 0,
+      "seconds": 2.676,
+      "input_tokens": 2918,
+      "output_tokens": 278,
+      "turns": 2,
+      "error": null,
+      "over_price_limit": false,
+      "tools_used": [
+        "search_games"
+      ],
+      "cost_usd": 0.0004308,
+      "failure_cause": null
+    },
+    {
+      "question_id": "q02",
+      "version": "v1",
+      "correct": true,
+      "tool_calls": 2,
+      "tool_errors": 0,
+      "seconds": 2.858,
+      "input_tokens": 4466,
+      "output_tokens": 299,
+      "turns": 3,
+      "error": null,
+      "over_price_limit": false,
+      "tools_used": [
+        "search_games",
+        "search_games"
+      ],
+      "cost_usd": 0.0005961,
+      "failure_cause": null
+    },
+    {
+      "question_id": "q03",
+      "version": "v1",
+      "correct": true,
+      "tool_calls": 1,
+      "tool_errors": 0,
+      "seconds": 2.482,
+      "input_tokens": 2883,
+      "output_tokens": 276,
+      "turns": 2,
+      "error": null,
+      "over_price_limit": false,
+      "tools_used": [
+        "search_games"
+      ],
+      "cost_usd": 0.0004263,
+      "failure_cause": null
+    },
+    {
+      "question_id": "q04",
+      "version": "v1",
+      "correct": true,
+      "tool_calls": 1,
+      "tool_errors": 0,
+      "seconds": 1.687,
+      "input_tokens": 2899,
+      "output_tokens": 202,
+      "turns": 2,
+      "error": null,
+      "over_price_limit": false,
+      "tools_used": [
+        "search_games"
+      ],
+      "cost_usd": 0.0003909,
+      "failure_cause": null
+    },
+    {
+      "question_id": "q05",
+      "version": "v1",
+      "correct": true,
+      "tool_calls": 1,
+      "tool_errors": 0,
+      "seconds": 1.757,
+      "input_tokens": 3188,
+      "output_tokens": 157,
+      "turns": 2,
+      "error": null,
+      "over_price_limit": false,
+      "tools_used": [
+        "top_games"
+      ],
+      "cost_usd": 0.0003973,
+      "failure_cause": null
+    },
+    {
+      "question_id": "q06",
+      "version": "v1",
+      "correct": true,
+      "tool_calls": 1,
+      "tool_errors": 0,
+      "seconds": 1.981,
+      "input_tokens": 3454,
+      "output_tokens": 207,
+      "turns": 2,
+      "error": null,
+      "over_price_limit": false,
+      "tools_used": [
+        "top_games"
+      ],
+      "cost_usd": 0.0004489,
+      "failure_cause": null
+    },
+    {
+      "question_id": "q07",
+      "version": "v1",
+      "correct": true,
+      "tool_calls": 1,
+      "tool_errors": 0,
+      "seconds": 1.732,
+      "input_tokens": 2994,
+      "output_tokens": 118,
+      "turns": 2,
+      "error": null,
+      "over_price_limit": false,
+      "tools_used": [
+        "top_games"
+      ],
+      "cost_usd": 0.0003584,
+      "failure_cause": null
+    },
+    {
+      "question_id": "q08",
+      "version": "v1",
+      "correct": true,
+      "tool_calls": 1,
+      "tool_errors": 0,
+      "seconds": 2.037,
+      "input_tokens": 3814,
+      "output_tokens": 222,
+      "turns": 2,
+      "error": null,
+      "over_price_limit": false,
+      "tools_used": [
+        "top_games"
+      ],
+      "cost_usd": 0.0004924,
+      "failure_cause": null
+    },
+    {
+      "question_id": "q09",
+      "version": "v1",
+      "correct": true,
+      "tool_calls": 1,
+      "tool_errors": 0,
+      "seconds": 1.978,
+      "input_tokens": 4680,
+      "output_tokens": 232,
+      "turns": 2,
+      "error": null,
+      "over_price_limit": false,
+      "tools_used": [
+        "top_games"
+      ],
+      "cost_usd": 0.000584,
+      "failure_cause": null
+    },
+    {
+      "question_id": "q10",
+      "version": "v1",
+      "correct": true,
+      "tool_calls": 3,
+      "tool_errors": 0,
+      "seconds": 3.373,
+      "input_tokens": 6467,
+      "output_tokens": 333,
+      "turns": 4,
+      "error": null,
+      "over_price_limit": false,
+      "tools_used": [
+        "search_games",
+        "search_games",
+        "game_history"
+      ],
+      "cost_usd": 0.0008132,
+      "failure_cause": null
+    },
+    {
+      "question_id": "q11",
+      "version": "v1",
+      "correct": true,
+      "tool_calls": 2,
+      "tool_errors": 0,
+      "seconds": 2.287,
+      "input_tokens": 4770,
+      "output_tokens": 260,
+      "turns": 3,
+      "error": null,
+      "over_price_limit": false,
+      "tools_used": [
+        "search_games",
+        "game_history"
+      ],
+      "cost_usd": 0.000607,
+      "failure_cause": null
+    },
+    {
+      "question_id": "q12",
+      "version": "v1",
+      "correct": true,
+      "tool_calls": 2,
+      "tool_errors": 0,
+      "seconds": 2.865,
+      "input_tokens": 5314,
+      "output_tokens": 438,
+      "turns": 3,
+      "error": null,
+      "over_price_limit": false,
+      "tools_used": [
+        "search_games",
+        "game_history"
+      ],
+      "cost_usd": 0.0007504,
+      "failure_cause": null
+    },
+    {
+      "question_id": "q13",
+      "version": "v1",
+      "correct": true,
+      "tool_calls": 3,
+      "tool_errors": 0,
+      "seconds": 2.768,
+      "input_tokens": 5210,
+      "output_tokens": 339,
+      "turns": 3,
+      "error": null,
+      "over_price_limit": false,
+      "tools_used": [
+        "search_games",
+        "search_games",
+        "search_games"
+      ],
+      "cost_usd": 0.0006905,
+      "failure_cause": null
+    },
+    {
+      "question_id": "q14",
+      "version": "v1",
+      "correct": true,
+      "tool_calls": 2,
+      "tool_errors": 0,
+      "seconds": 2.185,
+      "input_tokens": 3460,
+      "output_tokens": 255,
+      "turns": 2,
+      "error": null,
+      "over_price_limit": false,
+      "tools_used": [
+        "search_games",
+        "search_games"
+      ],
+      "cost_usd": 0.0004735,
+      "failure_cause": null
+    },
+    {
+      "question_id": "q15",
+      "version": "v1",
+      "correct": true,
+      "tool_calls": 1,
+      "tool_errors": 0,
+      "seconds": 2.37,
+      "input_tokens": 3056,
+      "output_tokens": 327,
+      "turns": 2,
+      "error": null,
+      "over_price_limit": false,
+      "tools_used": [
+        "search_games"
+      ],
+      "cost_usd": 0.0004691,
+      "failure_cause": null
+    },
+    {
+      "question_id": "q16",
+      "version": "v1",
+      "correct": true,
+      "tool_calls": 2,
+      "tool_errors": 0,
+      "seconds": 2.896,
+      "input_tokens": 5354,
+      "output_tokens": 330,
+      "turns": 3,
+      "error": null,
+      "over_price_limit": false,
+      "tools_used": [
+        "search_games",
+        "game_history"
+      ],
+      "cost_usd": 0.0007004,
+      "failure_cause": null
+    },
+    {
+      "question_id": "q17",
+      "version": "v1",
+      "correct": true,
+      "tool_calls": 1,
+      "tool_errors": 0,
+      "seconds": 2.507,
+      "input_tokens": 3072,
+      "output_tokens": 340,
+      "turns": 2,
+      "error": null,
+      "over_price_limit": false,
+      "tools_used": [
+        "search_games"
+      ],
+      "cost_usd": 0.0004772,
+      "failure_cause": null
+    },
+    {
+      "question_id": "q18",
+      "version": "v1",
+      "correct": true,
+      "tool_calls": 1,
+      "tool_errors": 0,
+      "seconds": 1.804,
+      "input_tokens": 2914,
+      "output_tokens": 220,
+      "turns": 2,
+      "error": null,
+      "over_price_limit": false,
+      "tools_used": [
+        "search_games"
+      ],
+      "cost_usd": 0.0004014,
+      "failure_cause": null
+    },
+    {
+      "question_id": "q19",
+      "version": "v1",
+      "correct": true,
+      "tool_calls": 1,
+      "tool_errors": 0,
+      "seconds": 2.563,
+      "input_tokens": 3441,
+      "output_tokens": 263,
+      "turns": 2,
+      "error": null,
+      "over_price_limit": false,
+      "tools_used": [
+        "top_games"
+      ],
+      "cost_usd": 0.0004756,
+      "failure_cause": null
+    },
+    {
+      "question_id": "q20",
+      "version": "v1",
+      "correct": true,
+      "tool_calls": 2,
+      "tool_errors": 0,
+      "seconds": 2.559,
+      "input_tokens": 5149,
+      "output_tokens": 239,
+      "turns": 3,
+      "error": null,
+      "over_price_limit": false,
+      "tools_used": [
+        "search_games",
+        "game_history"
+      ],
+      "cost_usd": 0.0006344,
+      "failure_cause": null
+    },
+    {
+      "question_id": "q21",
+      "version": "v1",
+      "correct": true,
+      "tool_calls": 2,
+      "tool_errors": 0,
+      "seconds": 2.564,
+      "input_tokens": 4772,
+      "output_tokens": 248,
+      "turns": 3,
+      "error": null,
+      "over_price_limit": false,
+      "tools_used": [
+        "search_games",
+        "game_history"
+      ],
+      "cost_usd": 0.0006012,
+      "failure_cause": null
+    },
+    {
+      "question_id": "q22",
+      "version": "v1",
+      "correct": true,
+      "tool_calls": 1,
+      "tool_errors": 0,
+      "seconds": 1.721,
+      "input_tokens": 2898,
+      "output_tokens": 154,
+      "turns": 2,
+      "error": null,
+      "over_price_limit": false,
+      "tools_used": [
+        "search_games"
+      ],
+      "cost_usd": 0.0003668,
+      "failure_cause": null
+    },
+    {
+      "question_id": "q23",
+      "version": "v1",
+      "correct": true,
+      "tool_calls": 1,
+      "tool_errors": 0,
+      "seconds": 1.831,
+      "input_tokens": 2931,
+      "output_tokens": 231,
+      "turns": 2,
+      "error": null,
+      "over_price_limit": false,
+      "tools_used": [
+        "search_games"
+      ],
+      "cost_usd": 0.0004086,
+      "failure_cause": null
+    },
+    {
+      "question_id": "q24",
+      "version": "v1",
+      "correct": true,
+      "tool_calls": 1,
+      "tool_errors": 0,
+      "seconds": 2.2,
+      "input_tokens": 3507,
+      "output_tokens": 336,
+      "turns": 2,
+      "error": null,
+      "over_price_limit": false,
+      "tools_used": [
+        "top_games"
+      ],
+      "cost_usd": 0.0005187,
+      "failure_cause": null
+    },
+    {
+      "question_id": "q25",
+      "version": "v1",
+      "correct": true,
+      "tool_calls": 3,
+      "tool_errors": 0,
+      "seconds": 3.403,
+      "input_tokens": 8162,
+      "output_tokens": 359,
+      "turns": 4,
+      "error": null,
+      "over_price_limit": false,
+      "tools_used": [
+        "search_games",
+        "search_games",
+        "game_history"
+      ],
+      "cost_usd": 0.0009957,
+      "failure_cause": null
+    },
+    {
+      "question_id": "q01",
+      "version": "v2",
+      "correct": true,
+      "tool_calls": 1,
+      "tool_errors": 0,
+      "seconds": 1.799,
+      "input_tokens": 3656,
+      "output_tokens": 141,
+      "turns": 2,
+      "error": null,
+      "over_price_limit": false,
+      "tools_used": [
+        "search_games"
+      ],
+      "cost_usd": 0.0004361,
+      "failure_cause": null
+    },
+    {
+      "question_id": "q02",
+      "version": "v2",
+      "correct": true,
+      "tool_calls": 2,
+      "tool_errors": 0,
+      "seconds": 2.021,
+      "input_tokens": 5573,
+      "output_tokens": 235,
+      "turns": 3,
+      "error": null,
+      "over_price_limit": false,
+      "tools_used": [
+        "search_games",
+        "search_games"
+      ],
+      "cost_usd": 0.0006748,
+      "failure_cause": null
+    },
+    {
+      "question_id": "q03",
+      "version": "v2",
+      "correct": true,
+      "tool_calls": 1,
+      "tool_errors": 0,
+      "seconds": 1.94,
+      "input_tokens": 3643,
+      "output_tokens": 144,
+      "turns": 2,
+      "error": null,
+      "over_price_limit": false,
+      "tools_used": [
+        "search_games"
+      ],
+      "cost_usd": 0.0004363,
+      "failure_cause": null
+    },
+    {
+      "question_id": "q04",
+      "version": "v2",
+      "correct": true,
+      "tool_calls": 1,
+      "tool_errors": 0,
+      "seconds": 1.54,
+      "input_tokens": 3637,
+      "output_tokens": 149,
+      "turns": 2,
+      "error": null,
+      "over_price_limit": false,
+      "tools_used": [
+        "search_games"
+      ],
+      "cost_usd": 0.0004382,
+      "failure_cause": null
+    },
+    {
+      "question_id": "q05",
+      "version": "v2",
+      "correct": true,
+      "tool_calls": 1,
+      "tool_errors": 0,
+      "seconds": 1.843,
+      "input_tokens": 3926,
+      "output_tokens": 173,
+      "turns": 2,
+      "error": null,
+      "over_price_limit": false,
+      "tools_used": [
+        "top_games"
+      ],
+      "cost_usd": 0.0004791,
+      "failure_cause": null
+    },
+    {
+      "question_id": "q06",
+      "version": "v2",
+      "correct": true,
+      "tool_calls": 1,
+      "tool_errors": 0,
+      "seconds": 1.748,
+      "input_tokens": 3828,
+      "output_tokens": 165,
+      "turns": 2,
+      "error": null,
+      "over_price_limit": false,
+      "tools_used": [
+        "top_games"
+      ],
+      "cost_usd": 0.0004653,
+      "failure_cause": null
+    },
+    {
+      "question_id": "q07",
+      "version": "v2",
+      "correct": true,
+      "tool_calls": 1,
+      "tool_errors": 0,
+      "seconds": 1.752,
+      "input_tokens": 3732,
+      "output_tokens": 145,
+      "turns": 2,
+      "error": null,
+      "over_price_limit": false,
+      "tools_used": [
+        "top_games"
+      ],
+      "cost_usd": 0.0004457,
+      "failure_cause": null
+    },
+    {
+      "question_id": "q08",
+      "version": "v2",
+      "correct": true,
+      "tool_calls": 1,
+      "tool_errors": 0,
+      "seconds": 2.099,
+      "input_tokens": 4030,
+      "output_tokens": 226,
+      "turns": 2,
+      "error": null,
+      "over_price_limit": false,
+      "tools_used": [
+        "top_games"
+      ],
+      "cost_usd": 0.000516,
+      "failure_cause": null
+    },
+    {
+      "question_id": "q09",
+      "version": "v2",
+      "correct": true,
+      "tool_calls": 1,
+      "tool_errors": 0,
+      "seconds": 1.835,
+      "input_tokens": 3888,
+      "output_tokens": 202,
+      "turns": 2,
+      "error": null,
+      "over_price_limit": false,
+      "tools_used": [
+        "top_games"
+      ],
+      "cost_usd": 0.0004898,
+      "failure_cause": null
+    },
+    {
+      "question_id": "q10",
+      "version": "v2",
+      "correct": true,
+      "tool_calls": 4,
+      "tool_errors": 1,
+      "seconds": 4.742,
+      "input_tokens": 8589,
+      "output_tokens": 359,
+      "turns": 4,
+      "error": null,
+      "over_price_limit": false,
+      "tools_used": [
+        "search_games",
+        "game_history",
+        "search_games",
+        "game_history"
+      ],
+      "cost_usd": 0.0010384,
+      "failure_cause": null
+    },
+    {
+      "question_id": "q11",
+      "version": "v2",
+      "correct": true,
+      "tool_calls": 3,
+      "tool_errors": 1,
+      "seconds": 2.679,
+      "input_tokens": 6300,
+      "output_tokens": 289,
+      "turns": 3,
+      "error": null,
+      "over_price_limit": false,
+      "tools_used": [
+        "search_games",
+        "game_history",
+        "game_history"
+      ],
+      "cost_usd": 0.0007745,
+      "failure_cause": null
+    },
+    {
+      "question_id": "q12",
+      "version": "v2",
+      "correct": true,
+      "tool_calls": 1,
+      "tool_errors": 0,
+      "seconds": 2.068,
+      "input_tokens": 3654,
+      "output_tokens": 247,
+      "turns": 2,
+      "error": null,
+      "over_price_limit": false,
+      "tools_used": [
+        "search_games"
+      ],
+      "cost_usd": 0.0004889,
+      "failure_cause": null
+    },
+    {
+      "question_id": "q13",
+      "version": "v2",
+      "correct": true,
+      "tool_calls": 3,
+      "tool_errors": 0,
+      "seconds": 2.813,
+      "input_tokens": 6312,
+      "output_tokens": 308,
+      "turns": 3,
+      "error": null,
+      "over_price_limit": false,
+      "tools_used": [
+        "search_games",
+        "search_games",
+        "search_games"
+      ],
+      "cost_usd": 0.0007852,
+      "failure_cause": null
+    },
+    {
+      "question_id": "q14",
+      "version": "v2",
+      "correct": true,
+      "tool_calls": 2,
+      "tool_errors": 0,
+      "seconds": 1.761,
+      "input_tokens": 4198,
+      "output_tokens": 255,
+      "turns": 2,
+      "error": null,
+      "over_price_limit": false,
+      "tools_used": [
+        "search_games",
+        "search_games"
+      ],
+      "cost_usd": 0.0005473,
+      "failure_cause": null
+    },
+    {
+      "question_id": "q15",
+      "version": "v2",
+      "correct": true,
+      "tool_calls": 1,
+      "tool_errors": 0,
+      "seconds": 1.658,
+      "input_tokens": 3794,
+      "output_tokens": 177,
+      "turns": 2,
+      "error": null,
+      "over_price_limit": false,
+      "tools_used": [
+        "search_games"
+      ],
+      "cost_usd": 0.0004679,
+      "failure_cause": null
+    },
+    {
+      "question_id": "q16",
+      "version": "v2",
+      "correct": true,
+      "tool_calls": 2,
+      "tool_errors": 0,
+      "seconds": 2.623,
+      "input_tokens": 6461,
+      "output_tokens": 287,
+      "turns": 3,
+      "error": null,
+      "over_price_limit": false,
+      "tools_used": [
+        "search_games",
+        "game_history"
+      ],
+      "cost_usd": 0.0007896,
+      "failure_cause": null
+    },
+    {
+      "question_id": "q17",
+      "version": "v2",
+      "correct": true,
+      "tool_calls": 1,
+      "tool_errors": 0,
+      "seconds": 1.622,
+      "input_tokens": 3832,
+      "output_tokens": 144,
+      "turns": 2,
+      "error": null,
+      "over_price_limit": false,
+      "tools_used": [
+        "search_games"
+      ],
+      "cost_usd": 0.0004552,
+      "failure_cause": null
+    },
+    {
+      "question_id": "q18",
+      "version": "v2",
+      "correct": true,
+      "tool_calls": 2,
+      "tool_errors": 1,
+      "seconds": 2.036,
+      "input_tokens": 3854,
+      "output_tokens": 257,
+      "turns": 2,
+      "error": null,
+      "over_price_limit": false,
+      "tools_used": [
+        "search_games",
+        "compare_games"
+      ],
+      "cost_usd": 0.0005139,
+      "failure_cause": null
+    },
+    {
+      "question_id": "q19",
+      "version": "v2",
+      "correct": true,
+      "tool_calls": 1,
+      "tool_errors": 0,
+      "seconds": 1.913,
+      "input_tokens": 3850,
+      "output_tokens": 196,
+      "turns": 2,
+      "error": null,
+      "over_price_limit": false,
+      "tools_used": [
+        "top_games"
+      ],
+      "cost_usd": 0.000483,
+      "failure_cause": null
+    },
+    {
+      "question_id": "q20",
+      "version": "v2",
+      "correct": true,
+      "tool_calls": 2,
+      "tool_errors": 0,
+      "seconds": 2.347,
+      "input_tokens": 6189,
+      "output_tokens": 194,
+      "turns": 3,
+      "error": null,
+      "over_price_limit": false,
+      "tools_used": [
+        "search_games",
+        "game_history"
+      ],
+      "cost_usd": 0.0007159,
+      "failure_cause": null
+    },
+    {
+      "question_id": "q21",
+      "version": "v2",
+      "correct": true,
+      "tool_calls": 2,
+      "tool_errors": 0,
+      "seconds": 2.419,
+      "input_tokens": 5879,
+      "output_tokens": 226,
+      "turns": 3,
+      "error": null,
+      "over_price_limit": false,
+      "tools_used": [
+        "search_games",
+        "game_history"
+      ],
+      "cost_usd": 0.0007009,
+      "failure_cause": null
+    },
+    {
+      "question_id": "q22",
+      "version": "v2",
+      "correct": true,
+      "tool_calls": 1,
+      "tool_errors": 0,
+      "seconds": 1.323,
+      "input_tokens": 3636,
+      "output_tokens": 153,
+      "turns": 2,
+      "error": null,
+      "over_price_limit": false,
+      "tools_used": [
+        "search_games"
+      ],
+      "cost_usd": 0.0004401,
+      "failure_cause": null
+    },
+    {
+      "question_id": "q23",
+      "version": "v2",
+      "correct": true,
+      "tool_calls": 1,
+      "tool_errors": 0,
+      "seconds": 1.783,
+      "input_tokens": 3669,
+      "output_tokens": 194,
+      "turns": 2,
+      "error": null,
+      "over_price_limit": false,
+      "tools_used": [
+        "search_games"
+      ],
+      "cost_usd": 0.0004639,
+      "failure_cause": null
+    },
+    {
+      "question_id": "q24",
+      "version": "v2",
+      "correct": true,
+      "tool_calls": 1,
+      "tool_errors": 0,
+      "seconds": 1.994,
+      "input_tokens": 3875,
+      "output_tokens": 227,
+      "turns": 2,
+      "error": null,
+      "over_price_limit": false,
+      "tools_used": [
+        "top_games"
+      ],
+      "cost_usd": 0.000501,
+      "failure_cause": null
+    },
+    {
+      "question_id": "q25",
+      "version": "v2",
+      "correct": true,
+      "tool_calls": 3,
+      "tool_errors": 0,
+      "seconds": 2.873,
+      "input_tokens": 9660,
+      "output_tokens": 352,
+      "turns": 4,
+      "error": null,
+      "over_price_limit": false,
+      "tools_used": [
+        "search_games",
+        "search_games",
+        "game_history"
+      ],
+      "cost_usd": 0.001142,
+      "failure_cause": null
+    }
+  ]
+}

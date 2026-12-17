@@ -1,0 +1,330 @@
+{
+  "run_id": "20261217T021113Z-v2",
+  "created_at": "2026-12-17T02:11:13Z",
+  "snapshot": {
+    "path": "snapshot.db",
+    "sha256": "c6cd38b9f4ea569641ce385f7e44e5635c64b8b50949578a4b7007c442dafc17",
+    "taken_at": "2026-12-16T23:33:00Z",
+    "data_as_of": "2026-12-16T23:23:48Z",
+    "unchanged_after_run": true
+  },
+  "settings": {
+    "model": "claude-haiku-5-5",
+    "effort": "medium",
+    "descriptions": "v2",
+    "question_set": "hard",
+    "turn_cap": 8,
+    "max_tokens": 8000,
+    "repeats": 3,
+    "limit": null,
+    "budget_usd": 0.2
+  },
+  "stopped_by_budget": false,
+  "aggregates": {
+    "attempts": 57,
+    "scored": 57,
+    "correct": 54,
+    "accuracy": 0.9473684210526315,
+    "by_kind": {
+      "compare": {
+        "scored": 9,
+        "correct": 9,
+        "accuracy": 1.0
+      },
+      "current": {
+        "scored": 3,
+        "correct": 3,
+        "accuracy": 1.0
+      },
+      "history": {
+        "scored": 21,
+        "correct": 18,
+        "accuracy": 0.8571428571428571
+      },
+      "peak": {
+        "scored": 12,
+        "correct": 12,
+        "accuracy": 1.0
+      },
+      "ranking": {
+        "scored": 12,
+        "correct": 12,
+        "accuracy": 1.0
+      }
+    },
+    "tool_calls_total": 136,
+    "tool_calls_mean": 2.3859649122807016,
+    "tool_errors_total": 6,
+    "seconds_total": 153.9990293000301,
+    "seconds_mean": 2.7017373561408786,
+    "input_tokens": 419588,
+    "output_tokens": 20175,
+    "cache_write_tokens": 0,
+    "cache_read_tokens": 0,
+    "cost_usd": 0.052046300000000004,
+    "cost_usd_mean": 0.0009130929824561404
+  },
+  "failure_labels_top3": [
+    [
+      "should_be_unknown",
+      2
+    ],
+    [
+      "tool_error",
+      1
+    ]
+  ],
+  "questions": [
+    {
+      "id": "hx-01",
+      "kind": "current",
+      "attempts": 3,
+      "correct": 3,
+      "accuracy": 1.0,
+      "tool_calls_mean": 2.0,
+      "seconds_mean": 2.8277707333424282,
+      "input_tokens": 19190,
+      "output_tokens": 1280,
+      "cost_usd": 0.0025589999999999996,
+      "failures": []
+    },
+    {
+      "id": "hx-02",
+      "kind": "history",
+      "attempts": 3,
+      "correct": 3,
+      "accuracy": 1.0,
+      "tool_calls_mean": 4.0,
+      "seconds_mean": 5.002099299997401,
+      "input_tokens": 36893,
+      "output_tokens": 1755,
+      "cost_usd": 0.0045668,
+      "failures": []
+    },
+    {
+      "id": "hx-03",
+      "kind": "history",
+      "attempts": 3,
+      "correct": 3,
+      "accuracy": 1.0,
+      "tool_calls_mean": 2.0,
+      "seconds_mean": 2.5149475333358473,
+      "input_tokens": 20987,
+      "output_tokens": 887,
+      "cost_usd": 0.0025422,
+      "failures": []
+    },
+    {
+      "id": "hx-04",
+      "kind": "history",
+      "attempts": 3,
+      "correct": 0,
+      "accuracy": 0.0,
+      "tool_calls_mean": 2.6666666666666665,
+      "seconds_mean": 5.037574866670184,
+      "input_tokens": 22270,
+      "output_tokens": 2765,
+      "cost_usd": 0.0036095,
+      "failures": [
+        "should_be_unknown",
+        "should_be_unknown",
+        "tool_error"
+      ]
+    },
+    {
+      "id": "hx-05",
+      "kind": "peak",
+      "attempts": 3,
+      "correct": 3,
+      "accuracy": 1.0,
+      "tool_calls_mean": 2.0,
+      "seconds_mean": 2.938283166663799,
+      "input_tokens": 20808,
+      "output_tokens": 777,
+      "cost_usd": 0.0024693,
+      "failures": []
+    },
+    {
+      "id": "hx-06",
+      "kind": "peak",
+      "attempts": 3,
+      "correct": 3,
+      "accuracy": 1.0,
+      "tool_calls_mean": 2.0,
+      "seconds_mean": 2.939745633319641,
+      "input_tokens": 19971,
+      "output_tokens": 887,
+      "cost_usd": 0.0024406,
+      "failures": []
+    },
+    {
+      "id": "hx-07",
+      "kind": "history",
+      "attempts": 3,
+      "correct": 3,
+      "accuracy": 1.0,
+      "tool_calls_mean": 2.0,
+      "seconds_mean": 1.9377953333411522,
+      "input_tokens": 20376,
+      "output_tokens": 763,
+      "cost_usd": 0.0024191,
+      "failures": []
+    },
+    {
+      "id": "hx-08",
+      "kind": "peak",
+      "attempts": 3,
+      "correct": 3,
+      "accuracy": 1.0,
+      "tool_calls_mean": 2.0,
+      "seconds_mean": 1.7777799333368118,
+      "input_tokens": 20466,
+      "output_tokens": 686,
+      "cost_usd": 0.0023896000000000004,
+      "failures": []
+    },
+    {
+      "id": "hx-09",
+      "kind": "peak",
+      "attempts": 3,
+      "correct": 3,
+      "accuracy": 1.0,
+      "tool_calls_mean": 2.0,
+      "seconds_mean": 2.042691099991013,
+      "input_tokens": 19251,
+      "output_tokens": 634,
+      "cost_usd": 0.0022421000000000003,
+      "failures": []
+    },
+    {
+      "id": "hx-10",
+      "kind": "history",
+      "attempts": 3,
+      "correct": 3,
+      "accuracy": 1.0,
+      "tool_calls_mean": 2.0,
+      "seconds_mean": 1.8868753999995533,
+      "input_tokens": 20975,
+      "output_tokens": 679,
+      "cost_usd": 0.0024370000000000004,
+      "failures": []
+    },
+    {
+      "id": "hx-11",
+      "kind": "ranking",
+      "attempts": 3,
+      "correct": 3,
+      "accuracy": 1.0,
+      "tool_calls_mean": 2.0,
+      "seconds_mean": 2.295747333332353,
+      "input_tokens": 21648,
+      "output_tokens": 1248,
+      "cost_usd": 0.0027888,
+      "failures": []
+    },
+    {
+      "id": "hx-12",
+      "kind": "compare",
+      "attempts": 3,
+      "correct": 3,
+      "accuracy": 1.0,
+      "tool_calls_mean": 4.333333333333333,
+      "seconds_mean": 2.5594765666658836,
+      "input_tokens": 24994,
+      "output_tokens": 1103,
+      "cost_usd": 0.0030509,
+      "failures": []
+    },
+    {
+      "id": "hx-13",
+      "kind": "ranking",
+      "attempts": 3,
+      "correct": 3,
+      "accuracy": 1.0,
+      "tool_calls_mean": 2.3333333333333335,
+      "seconds_mean": 3.131611899996642,
+      "input_tokens": 23316,
+      "output_tokens": 1047,
+      "cost_usd": 0.0028551,
+      "failures": []
+    },
+    {
+      "id": "hx-14",
+      "kind": "ranking",
+      "attempts": 3,
+      "correct": 3,
+      "accuracy": 1.0,
+      "tool_calls_mean": 2.0,
+      "seconds_mean": 2.585961966678345,
+      "input_tokens": 22302,
+      "output_tokens": 872,
+      "cost_usd": 0.0026662,
+      "failures": []
+    },
+    {
+      "id": "hx-15",
+      "kind": "compare",
+      "attempts": 3,
+      "correct": 3,
+      "accuracy": 1.0,
+      "tool_calls_mean": 4.0,
+      "seconds_mean": 2.3643655000002277,
+      "input_tokens": 27209,
+      "output_tokens": 1162,
+      "cost_usd": 0.0033019000000000004,
+      "failures": []
+    },
+    {
+      "id": "hx-16",
+      "kind": "compare",
+      "attempts": 3,
+      "correct": 3,
+      "accuracy": 1.0,
+      "tool_calls_mean": 3.0,
+      "seconds_mean": 2.2634262000016556,
+      "input_tokens": 21561,
+      "output_tokens": 940,
+      "cost_usd": 0.0026261,
+      "failures": []
+    },
+    {
+      "id": "hx-17",
+      "kind": "history",
+      "attempts": 3,
+      "correct": 3,
+      "accuracy": 1.0,
+      "tool_calls_mean": 2.0,
+      "seconds_mean": 2.7013110666594002,
+      "input_tokens": 21209,
+      "output_tokens": 960,
+      "cost_usd": 0.0026008999999999997,
+      "failures": []
+    },
+    {
+      "id": "hx-18",
+      "kind": "history",
+      "attempts": 3,
+      "correct": 3,
+      "accuracy": 1.0,
+      "tool_calls_mean": 2.0,
+      "seconds_mean": 1.7217720333428588,
+      "input_tokens": 21093,
+      "output_tokens": 615,
+      "cost_usd": 0.0024168,
+      "failures": []
+    },
+    {
+      "id": "hx-19",
+      "kind": "ranking",
+      "attempts": 3,
+      "correct": 3,
+      "accuracy": 1.0,
+      "tool_calls_mean": 1.0,
+      "seconds_mean": 2.8037742000014987,
+      "input_tokens": 15069,
+      "output_tokens": 1115,
+      "cost_usd": 0.0020644,
+      "failures": []
+    }
+  ]
+}
