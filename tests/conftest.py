@@ -33,6 +33,8 @@ os.environ["MI_LIVE_COLLECTION"] = "0"
 def _no_real_env(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
     """Make sure no test can pick up a real key or the real data folder."""
     monkeypatch.delenv("MI_CCUCHECK_API_KEY", raising=False)
+    # The evaluation harness (evals/) uses an Anthropic key; no test may ever see a real one.
+    monkeypatch.delenv("ANTHROPIC_API_KEY", raising=False)
     monkeypatch.setenv("MI_LIVE_COLLECTION", "0")  # see the note at the top of this file
     monkeypatch.setenv("MI_DATA_DIR", str(tmp_path / "data"))
     monkeypatch.setenv("MI_BACKUP_DIR", str(tmp_path / "backups"))
